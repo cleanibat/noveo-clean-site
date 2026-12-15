@@ -16,7 +16,12 @@ SIRET = "502 797 913 00022"
 SIREN = "502 797 913"
 LEGAL_FORM = "Entrepreneur individuel"
 NAF = "81.22Z – Autres activités de nettoyage des bâtiments et nettoyage industriel"
-# Adresse affichée sur la fiche Google (le siège est en domiciliation : à confirmer pour les mentions légales)
+# Siège (ancienne page confidentialité de noveoclean.fr) et adresse affichée sur la fiche Google
+SIEGE = "13A chemin de la Pierre Vincent, 13220 Châteauneuf-les-Martigues"
+# À renseigner (mentions légales) : None = ligne masquée
+MEDIATEUR = None   # nom, adresse, site du médiateur de la consommation
+RNE = None         # numéro d’immatriculation (registre national des entreprises)
+TVA = None         # numéro de TVA intracommunautaire ou "TVA non applicable, art. 293 B du CGI"
 STREET = "1 rue Maurice Michel"
 POSTCODE = "13090"
 CITY = "Aix-en-Provence"
@@ -39,7 +44,7 @@ GTM_ID = ""
 # Noms abrégés en prénom + initiale. tags = mots-clés pour filtrer par page.
 REVIEWS = [
     dict(n="Marie-Annick L.", d="décembre 2026", s=5, tags="vitres", t="Très contente de la prestation de nettoyage de mes vitres ! Ponctualité, professionnalisme, travail soigné et impeccable. Tout a été laissé parfaitement propre. C’est vraiment agréable de faire appel à une personne aussi sérieuse, efficace et sympathique. Je recommande les yeux fermés et n’hésiterai pas à refaire appel à vos services."),
-    dict(n="Patrick", d="2026", s=5, tags="veranda", place="Château-Gombert", t="Très satisfait du nettoyage de ma véranda à Château Gombert. J’ai fait appel à la société Novéo Clean Services pour le nettoyage complet de ma véranda et je suis entièrement satisfait du résultat. Le gérant s’est montré très réactif dès ma demande de devis, avec un excellent suivi tout au long de la prestation. Le travail réalisé est particulièrement soigné et professionnel. Ma véranda a retrouvé tout son éclat : les vitres sont parfaitement propres et les joints ont été nettoyés en profondeur."),
+    dict(n="Patrick", d="février 2026", s=5, tags="veranda", place="Château-Gombert", t="Très satisfait du nettoyage de ma véranda à Château Gombert. J’ai fait appel à la société Novéo Clean Services pour le nettoyage complet de ma véranda et je suis entièrement satisfait du résultat. Le gérant s’est montré très réactif dès ma demande de devis, avec un excellent suivi tout au long de la prestation. Le travail réalisé est particulièrement soigné et professionnel. Ma véranda a retrouvé tout son éclat : les vitres sont parfaitement propres et les joints ont été nettoyés en profondeur. Je recommande sans hésitation leurs services pour leur sérieux, leur réactivité et la grande qualité de leur intervention."),
     dict(n="Christel D.", d="octobre 2026", s=5, tags="vitres hauteur", t="Je suis ravie du niveau de service assuré: mes baies vitrées, difficilement accessibles et très hautes, ont été parfaitement nettoyées."),
     dict(n="Christine P.", d="octobre 2026", s=5, tags="vitres volets", t="Je voulais faire nettoyer mes volets roulants. Je suis tombée par hasard sur cette société (internet) et je suis ravie de la prestation. Efficace et précautionneux (aucune trace du passage de Frédéric). Un vrai travail de professionnel et une personne très sympathique, ce qui ne gâche rien. Je recommande vivement."),
     dict(n="Virginie M.", d="septembre 2026", s=5, tags="vitres", t="Très satisfaite de la prestation ! Quelqu’un de très sympa, agréable et consciencieux, qui prend vraiment le temps de bien faire les choses. Mes vitres sont impeccables et le prix est très correct. Je recommande à 100 % !"),
@@ -54,7 +59,7 @@ REVIEWS = [
     dict(n="SCI B.", d="janvier 2026", s=5, tags="pro chantier vitres aix", t="Nous avons fait appel à Novéo clean services pour un nettoyage de fin de chantier pour un local professionnel sur Aix-en-Provence de 100 m² et pour le nettoyage de nombreuses baies vitrées. Le contact a été fluide, professionnel et le travail était à la hauteur de nos attentes ! Merci, nous ferons appel régulièrement à vos services pour l'entretien de nos baies vitrées !!"),
     dict(n="Michelle G.", d="juin 2026", s=5, tags="veranda", t="Frédéric est un professionnel consciencieux, il a nettoyé ma véranda vitrée, il est arrivé à lui donner une seconde jeunesse. Vous pouvez compter sur lui, à recommander"),
     dict(n="Odile B.", d="mars 2026", s=5, tags="vitres", t="Très bons contacts et très bons résultats du nettoyage de nos grandes baies. Entièrement satisfaits de la prestation assurée par Novéo Clean."),
-    dict(n="Alexandra G.", d="mars 2026", s=5, tags="vitres", t="Merci à Frédéric pour son intervention sur les baies vitrées de la maison !!! Extrêmement professionnel et consciencieux, de plus toujours à l'heure. Excellent travail !!!!"),
+    dict(n="Alexandra G.", d="février 2026", s=5, tags="vitres", t="Merci à Frédéric pour son intervention sur les baies vitrées de la maison !!! Extrêmement professionnel et consciencieux, de plus toujours à l'heure. Excellent travail !!!!"),
     dict(n="Benoît R.", d="septembre 2026", s=5, tags="vitres", t="Très bonne prestation, de qualité et dans le calme. Merci."),
     dict(n="Marlyse P.", d="octobre 2026", s=5, tags="veranda", t="Excellent travail, rien à redire pour le nettoyage de la véranda."),
     dict(n="David J.", d="2025", s=5, tags="vitres", t="Très professionnel, ponctuel, consciencieux. C'est un véritable perfectionniste pour notre plus grande satisfaction. Je ferai à nouveau appel à lui. Je recommande vivement."),
@@ -64,12 +69,11 @@ REVIEWS = [
     dict(n="Eric D.", d="février 2026", s=4, tags="vitres", t="J’ai fait appel à cette entreprise pour ma maison. Sérieux, professionnel. Je recommande, ne pouvant le faire moi-même. Je recommande !!!"),
     dict(n="Martine D.", d="2025", s=5, tags="vitres", t="Travail exemplaire, méticuleux, résultat parfait. Personne très professionnelle et aimable. Très satisfaite, je recommande vivement."),
     dict(n="Monique B.", d="juillet 2026", s=5, tags="vitres", t="Très sérieux, très professionnel, travail parfait"),
-    dict(n="Sylvie F.", d="mars 2026", s=5, tags="vitres", t="Prestation au top. Frédéric, un pro du nettoyage vitres. Consciencieux dans son travail, à l’écoute"),
+    dict(n="Sylvie F.", d="février 2026", s=5, tags="vitres", t="Prestation au top. Frédéric, un pro du nettoyage vitres. Consciencieux dans son travail, à l’écoute"),
     dict(n="Rafael R.", d="juin 2026", s=5, tags="vitres", t="Travail soigné, nous n'hésiterons pas à solliciter Frédéric une nouvelle fois !"),
     dict(n="Eric M.", d="mai 2026", s=5, tags="vitres", t="Très professionnel, ponctuel et travail très soigné. Je recommande."),
     dict(n="Jeany R.", d="mai 2026", s=5, tags="veranda", t="Très satisfaite du travail réalisé par Frédéric sur ma véranda."),
     dict(n="Éric Z.", d="2025", s=5, tags="vitres", t="Professionnels, travail méticuleux, soigné, organisé. Je recommande vivement"),
-    dict(n="Bertrand R.", d="décembre 2026", s=5, tags="pro chantier", t="Nettoyage de fin de chantier"),
     dict(n="Marie M.", d="2025", s=5, tags="vitres", t="Travail sérieux et professionnel, je recommande"),
     dict(n="Loïc P.", d="décembre 2026", s=5, tags="vitres", t="Parfait !!"),
 ]
@@ -112,7 +116,7 @@ SERVICES = [
     review_tags="vitres hauteur volets credit", form="vitres",
     extra="credit",
     faq=[
-      ("Combien coûte un nettoyage de vitres ?", "Le prix dépend du nombre de vitres, de leur taille, de l’accès (plain-pied, étage, hauteur) et de la fréquence. Envoyez-nous quelques photos par le formulaire ou par WhatsApp : vous recevez un devis précis sous 24 h."),
+      ("Combien coûte un nettoyage de vitres ?", "Le prix dépend du nombre de vitres, de leur taille, de l’accès (plain-pied, étage, hauteur) et de la fréquence. Nous vous répondons sous 24 h et passons voir sur place ; pour un petit chantier, des photos suffisent parfois."),
       ("Le crédit d’impôt s’applique-t-il ?", "Oui, pour le nettoyage de vitres au domicile d’un particulier. Avec l’avance immédiate de l’Urssaf, vous ne réglez que la moitié de la facture, sans attendre votre déclaration."),
       ("Comment nettoyez-vous les vitres en hauteur ?", "Avec une perche télescopique alimentée en eau pure : l’eau débarrassée de son calcaire sèche sans laisser de traces. Pour les Velux et les accès difficiles, nous travaillons avec un harnais."),
       ("À quelle fréquence faire laver ses vitres ?", "Cela dépend de l’exposition : mistral, pollens, pins ou embruns encrassent plus vite. Nos clients choisissent un passage mensuel, trimestriel ou annuel ; nous vous conseillons selon votre maison."),
@@ -135,7 +139,7 @@ SERVICES = [
       ("Structure alu et joints", "Montants, chéneaux et joints nettoyés en profondeur."),
       ("Feuilles et débris", "Le toit est débarrassé des aiguilles de pin et des feuilles avant lavage."),
       ("Traitement anti-mousse", "Une application préventive espace l’apparition des dépôts verts."),
-      ("Accès sécurisé", "Matériel adapté aux toitures de véranda, sans marcher sur le vitrage."),
+      ("Accès sécurisé", "Matériel adapté aux toitures de véranda et aux accès en hauteur."),
     ],
     gallery=[("veranda-jacuzzi","Véranda avec spa, Carry-le-Rouet"),("veranda-toit","Toit de véranda vu d’en haut"),("veranda-salle","Véranda salle à manger, toit ouvrant"),("veranda-jardin","Véranda sur jardin fleuri"),("veranda-restaurant","Véranda d’un restaurant"),("veranda-toit-apres","Toit de véranda après nettoyage"),("veranda-fuveau","Véranda à Fuveau"),("veranda-blanche","Véranda en aluminium blanc")],
     review_tags="veranda", form="veranda",
@@ -152,7 +156,7 @@ SERVICES = [
     badge="Contrat d’entretien", img="vitrine-velo", alt="Vitrine d’un magasin de vélos pendant le nettoyage",
     title="Nettoyage de vitrines et locaux professionnels, Aix et Martigues | Novéo",
     desc="Vitrines, portes d'entrée, enseignes et vitrages de bureaux : passages hebdomadaires, bimensuels ou mensuels, hors heures d'ouverture. Devis gratuit.",
-    kicker="Commerces, bureaux, cabinets, syndics",
+    kicker="Commerces, bureaux, cabinets",
     h1="Nettoyage de vitrines <em>et de locaux professionnels</em>",
     lead="Une vitrine nette fait entrer les clients. Nous assurons l’entretien de vos vitrines, portes et enseignes à la fréquence qui vous convient, avant l’ouverture ou après la fermeture.",
     hero="vitrine-velo", hero_alt="Nettoyage de la vitrine d’un magasin de vélos",
@@ -164,26 +168,26 @@ SERVICES = [
       ("Bureaux et cabinets", "Vitrages, cloisons vitrées et parois de salles d’attente."),
       ("Fin de travaux", "Remise au propre d’un local avant ouverture ou après rénovation."),
     ],
-    sectors=["Boutiques", "Restaurants", "Boulangeries", "Pharmacies", "Agences immobilières", "Cabinets médicaux", "Showrooms", "Bureaux", "Syndics de copropriété"],
+    sectors=["Boutiques", "Restaurants", "Boulangeries", "Pharmacies", "Agences immobilières", "Cabinets médicaux", "Showrooms", "Bureaux"],
     gallery=[("vitrine-velo","Magasin de vélos"),("vitrine-montres","Boutique d’horlogerie"),("vitrine-supermarche","Supermarché, Gardanne"),("vitrine-pertuis","Restaurant, Pertuis"),("vitrine-boutique","Vitrine de boutique"),("local-pro","Local d’activité, bardage"),("cabinet-vert","Cabinet, salle d’accueil"),("vitrine-cafe","Café-restaurant")],
     review_tags="pro chantier", form="pro",
     faq=[
       ("Proposez-vous des contrats d’entretien ?", "Oui. Un passage planifié chaque semaine, tous les quinze jours ou chaque mois : votre vitrine reste nette en continu et le tarif tient compte de la régularité."),
       ("Pouvez-vous venir avant l’ouverture ?", "Oui, nous intervenons tôt le matin ou après la fermeture pour ne pas gêner votre activité."),
-      ("Travaillez-vous pour les syndics et les bureaux ?", "Oui : halls d’immeuble, parties communes vitrées, bureaux et cabinets. Facture au nom de l’entreprise ou de la copropriété."),
+      ("Intervenez-vous dans les bureaux et les cabinets ?", "Oui : vitrages, cloisons vitrées et salles d’attente, avec une facture au nom de l’entreprise."),
       ("Intervenez-vous après des travaux ?", "Oui, voir notre page nettoyage de fin de chantier : films de protection, traces de plâtre, de peinture et de silicone."),
     ],
   ),
   dict(
     key="toiture", url="service/nettoyage-de-toiture/", nav="Toiture", short="Toiture",
     card="Nettoyage, démoussage et traitement des tuiles, hydrofuge en option.",
-    badge="", img="toiture-nettoyage", alt="Nettoyage de tuiles rouges à la machine basse pression",
+    badge="", img="velux-tuiles", alt="Tuiles canal couvertes de mousse et d’aiguilles de pin autour d’un Velux",
     title="Nettoyage et démoussage de toiture autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de toiture basse pression, démoussage, traitement anti-mousse et hydrofuge en option. Tuiles canal, romanes, mécaniques. Visite et devis gratuits.",
     kicker="Tuiles canal, romanes et mécaniques",
     h1="Nettoyage et démoussage <em>de toiture</em>",
     lead="Mousse côté nord, lichens, traces noires sous les pins : nous nettoyons vos tuiles à basse pression, appliquons un traitement anti-mousse et proposons un hydrofuge pour espacer les entretiens.",
-    hero="toiture-nettoyage", hero_alt="Nettoyage de tuiles rouges à la machine basse pression",
+    hero="velux-tuiles", hero_alt="Tuiles canal couvertes de mousse et d’aiguilles de pin",
     signs=[
       ("Mousse entre les tuiles", "Elle retient l’eau et finit par soulever les tuiles."),
       ("Lichens et taches", "Plaques blanches ou orangées qui s’incrustent dans la terre cuite."),
@@ -196,11 +200,11 @@ SERVICES = [
       ("Traitement anti-mousse", "Il agit sur les spores restantes et ralentit la repousse."),
       ("Hydrofuge en option", "Incolore ou coloré, il limite l’absorption de l’eau."),
     ],
-    beforeafter=("toiture-avant", "toiture-apres", "Toiture en tuiles avant et après nettoyage et traitement"),
-    gallery=[("toiture-nettoyage","Nettoyage basse pression des tuiles"),("toiture-avant2","Toiture encrassée avant intervention"),("toiture-apres2","La même toiture après nettoyage"),("toiture-tuiles-rouges","Tuiles rouges après traitement")],
+    illus=[("toiture-avant","Tuiles mécaniques couvertes de mousse et de lichens"),("toiture-apres","Tuiles mécaniques nettoyées et traitées"),("toiture-avant2","Mousses et traces noires sur une toiture en tuiles"),("toiture-apres2","Toiture en tuiles après nettoyage")],
+    gallery=[("velux-tuiles","Tuiles canal, mousses et aiguilles de pin"),("vitre-velux-toit","Intervention sur un toit en tuiles canal"),("fenetre-provence","Avancée de toit en tuiles provençales")],
     review_tags="", form="toiture", stock_photos=True,
     faq=[
-      ("Combien de temps dure le nettoyage d’une toiture ?", "Une à deux journées pour une maison, selon la surface, la pente et l’état des tuiles."),
+      ("Combien de temps dure le nettoyage d’une toiture ?", "Cela dépend de la surface, de la pente et de l’état des tuiles. La durée est indiquée sur le devis, après la visite."),
       ("Utilisez-vous la haute pression ?", "Non : une pression trop forte arrache la surface de la tuile. Nous travaillons à basse pression, avec un produit adapté."),
       ("L’hydrofuge est-il obligatoire ?", "Non, c’est une option. Il ralentit l’absorption de l’eau et espace les entretiens ; nous vous disons à la visite s’il est utile sur vos tuiles."),
       ("Le devis est-il gratuit ?", "Oui. Nous passons voir la toiture, sans engagement, et vous envoyons un devis détaillé."),
@@ -210,26 +214,26 @@ SERVICES = [
   dict(
     key="facade", url="service/nettoyage-des-facades-et-bardages/", nav="Façades", short="Façades",
     card="Enduits, pierre et bardages débarrassés des traces noires et des algues.",
-    badge="", img="facade-apres", alt="Façade d’une maison après nettoyage",
+    badge="", img="facade-pierre", alt="Maison avec façade en enduit et parement de pierre",
     title="Nettoyage de façades et bardages autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de façade basse pression adapté au support : enduit, pierre, bardage métal ou PVC. Traces noires, algues, pollution. Visite et devis gratuits.",
     kicker="Maisons, copropriétés, locaux",
     h1="Nettoyage de façade, <em>l’éclat sans ravalement</em>",
     lead="Coulures, traces noires, voile vert au pied des murs : un nettoyage adapté au support redonne sa couleur à la façade, pour une fraction du prix d’un ravalement.",
-    hero="facade-claire", hero_alt="Façade claire après nettoyage",
+    hero="facade-pierre", hero_alt="Maison avec façade en enduit et parement de pierre",
     includes=[
-      ("Enduits et crépis", "Pression réglée selon l’enduit, après un essai sur une zone discrète."),
-      ("Pierre et parements", "Pierre naturelle et parements nettoyés sans les marquer."),
-      ("Bardages métal, PVC, bois", "Rinçage et produit adapté à chaque matériau."),
+      ("Enduits et crépis", "Pression et produit choisis selon l’enduit, pour ne pas l’abîmer."),
+      ("Pierre et parements", "Pierre naturelle et parements nettoyés en préservant la pierre."),
+      ("Bardages métal et PVC", "Rinçage et produit adapté à chaque matériau."),
       ("Traces noires et algues", "Traitement des salissures organiques, au pied des murs comme sous les toits."),
       ("Traitement anti-mousse", "Il ralentit le retour des algues sur les façades à l’ombre."),
       ("Tous bâtiments", "Maisons individuelles, copropriétés, locaux commerciaux et d’activité."),
     ],
-    beforeafter=("facade-avant", "facade-apres", "Façade avant et après nettoyage"),
-    gallery=[("facade-avant2","Façade encrassée avant intervention"),("facade-apres2","La même façade après nettoyage"),("facade-claire","Façade claire après nettoyage"),("local-pro","Bardage d’un local d’activité")],
+    illus=[("facade-avant","Façade en brique encrassée"),("facade-apres","Façade en brique nettoyée"),("facade-avant2","Traces noires et coulures sur un mur"),("facade-apres2","Mur nettoyé")],
+    gallery=[("facade-pierre","Façade enduit et parement de pierre"),("facade-enduit-rose","Façade en enduit rosé"),("facade-beige","Façade en enduit beige"),("local-pro","Bardage d’un local d’activité")],
     review_tags="", form="facade", stock_photos=True,
     faq=[
-      ("Le nettoyage abîme-t-il l’enduit ?", "Non, si la pression et le produit sont adaptés. Nous faisons toujours un essai sur une zone discrète avant de traiter le mur entier."),
+      ("Le nettoyage abîme-t-il l’enduit ?", "Non, si la pression et le produit sont adaptés au support. Nous les choisissons après avoir vu l’enduit lors de la visite."),
       ("Quelle différence avec un ravalement ?", "Le ravalement refait l’enduit ou la peinture. Le nettoyage retire les salissures : il suffit souvent quand l’enduit est sain, pour un coût bien inférieur."),
       ("Intervenez-vous en copropriété ?", "Oui, sur devis adressé au syndic ou au conseil syndical."),
       ("Le devis est-il gratuit ?", "Oui, après une visite sur place sans engagement."),
@@ -253,7 +257,6 @@ SERVICES = [
       ("Balcons et allées", "Mêmes soins pour les balcons, escaliers extérieurs et allées."),
       ("Mobilier de jardin", "Tables et chaises lavées au même passage, sur demande."),
     ],
-    beforeafter=("terrasse-bois-avant", "terrasse-bois-apres", "Terrasse en bois avant et après nettoyage"),
     gallery=[("garde-corps-mer","Garde-corps vue mer, Côte Bleue"),("garde-corps-aix","Garde-corps de piscine, Aix-en-Provence"),("terrasse-granito","Terrasse en granito : zone nettoyée et zone d’origine"),("terrasse-machine","Nettoyage d’une dalle à la machine"),("garde-corps-piscine","Garde-corps de piscine"),("terrasse-escalier","Terrasse bois et garde-corps à câbles")],
     review_tags="terrasse", form="terrasse",
     faq=[
@@ -362,7 +365,7 @@ CITIES = [
        photo="vitrine-pertuis", photo_alt="Vitrine d’un restaurant de Pertuis", review_place="Pertuis"),
   dict(slug="nettoyage-de-vitres-cadenet", name="Cadenet", cp="84160",
        intro="Au-dessus de la Durance, Cadenet et le Sud Luberon comptent de nombreuses maisons de pierre avec vérandas plein sud. Nous y nettoyons vitres, baies et toitures vitrées.",
-       local=[("Vérandas plein sud", "Le soleil cuit les dépôts : un lavage doux, puis la raclette."),("Maisons de pierre", "Fenêtres à petits carreaux et volets traités avec soin."),("Sud Luberon", "Tournées régulières entre Pertuis, Cadenet et Lourmarin.")],
+       local=[("Vérandas plein sud", "Le soleil cuit les dépôts : un lavage doux, puis la raclette."),("Maisons de pierre", "Fenêtres à petits carreaux et volets traités avec soin."),("Sud Luberon", "Nous intervenons de Pertuis à Cadenet et La Tour-d’Aigues.")],
        areas=[],
        near=["Lourmarin", "Lauris", "Villelaure", "Pertuis", "Puyvert"],
        links=["nettoyage-de-vitres-pertuis","nettoyage-de-vitres-aix-en-provence","nettoyage-de-vitres-bouc-bel-air"],

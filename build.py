@@ -50,7 +50,7 @@ I = {
 }
 G_LOGO = '<svg class="g-logo" viewBox="0 0 48 48" aria-label="Google"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
 def stars(n=5):
-    return '<span class="stars" aria-label="%d étoiles sur 5">%s</span>' % (n, I['star'] * n)
+    return '<span class="stars" role="img" aria-label="%d étoiles sur 5">%s</span>' % (n, I['star'] * n)
 TILE_ICONS = ['drop', 'check', 'shield', 'spark', 'home', 'wind', 'leaf', 'store']
 
 # ---------------------------------------------------------------- images
@@ -240,7 +240,7 @@ def reviews_section(revs, title=None, all_link=True, alt=True, more=None):
     tot = sum(STAR_COUNTS.values())
     bars = ''.join(f'<div><span>{k}</span><i><b style="width:{round(100*v/tot)}%"></b></i><span>{v}</span></div>' for k, v in sorted(STAR_COUNTS.items(), reverse=True))
     return f"""<section class="sec{' sec-alt' if alt else ''}" id="avis"><div class="wrap">
-{sec_head('Avis Google', title, 'Des avis laissés par des clients, sur la fiche Google de l’entreprise, recopiés tels quels.')}
+{sec_head('Avis Google', title, 'Avis laissés par des clients sur la fiche Google de l’entreprise. Orthographe corrigée, noms abrégés.')}
 <div class="reviews-grid">
  <aside class="rating-card rv"><div style="display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)">{G_LOGO} Avis Google</div>
   <div class="rating-big">{RATING}<small>/5</small></div>{stars()}
@@ -259,12 +259,12 @@ def ticker():
         if len(s) > 95: s = s[:92].rsplit(' ', 1)[0] + '…'
         quotes.append(f'<span class="ticker-item">{stars()}<em>« {E(s)} »</em><span>{E(r["n"])}</span></span>')
     row = ''.join(quotes)
-    return f'<div class="ticker" aria-label="Extraits d’avis Google"><div class="ticker-track">{row}{row}</div></div>'
+    return f'<div class="ticker"><div class="ticker-track"><div style="display:contents">{row}</div><div style="display:contents" aria-hidden="true">{row}</div></div></div>'
 
 def steps(items=None, four=False, navy=False):
     items = items or [
-        ('Vous nous écrivez', 'Formulaire, appel, SMS ou WhatsApp. Quelques photos suffisent souvent pour chiffrer.'),
-        ('Devis sous 24 h', 'Sur photos pour les vitres, après une visite gratuite pour une toiture ou une façade.'),
+        ('Vous nous écrivez', 'Formulaire, appel, SMS ou WhatsApp. Des photos aident à préparer le devis.'),
+        ('Réponse sous 24 h', 'Nous convenons d’un passage pour voir le chantier ; pour quelques vitres, des photos suffisent parfois.'),
         ('Intervention et contrôle', 'Nous vérifions chaque surface avec vous avant de partir. Une trace oubliée ? Nous repassons.'),
     ]
     st = ''.join(f'<div class="step rv"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for a, b in items)
@@ -333,33 +333,34 @@ def map_svg():
 <circle cx="{mx:.0f}" cy="{my:.0f}" r="4" fill="#9aa9bb"/><text x="{mx+10:.0f}" y="{my+4:.0f}" font-size="12" fill="#7b8a9c">Marseille</text>
 {dots}{labels}</svg>"""
 
-def quote_form(source, preset=None, commune='', title='Votre devis gratuit', navy=True):
+def quote_form(source, preset=None, commune='', title='Votre devis gratuit', navy=True, bare=False):
     preview_attr = f' data-preview="{u("merci/")}"' if PREVIEW else ''
     opts = ''.join(f'<label class="opt"><input type="checkbox" name="Prestation[]" value="{E(l)}" data-k="{k}"{" checked" if k == preset else ""}><span>{E(l)}</span></label>' for k, l in FORM_SERVICES)
     hours = ''.join(f'<li>{a} : {b}</li>' for a, b in HOURS_PHONE)
     note = '<p class="preview-note">Aperçu : l’envoi est simulé. Une fois en ligne, la demande arrive par e-mail.</p>' if PREVIEW else ''
-    return f"""<section class="sec sec-navy" id="devis"><div class="wrap quote">
+    out = f"""<section class="sec sec-navy" id="devis"><div class="wrap quote">
 <div class="quote-side rv">{eyebrow('Devis gratuit')}<h2>{title.replace('gratuit', '<em>gratuit</em>')}</h2>
- <p>Décrivez votre besoin en une minute. Nous vous répondons sous 24 h avec un prix, ou pour convenir d’une visite.</p>
+ <p>Décrivez votre besoin en une minute. Nous vous répondons sous 24 h pour convenir d’un passage et établir le devis.</p>
  <ul class="checks">
   <li>{I['check']}<span><b style="color:#fff">Sans engagement</b><br>Le devis est gratuit, la visite aussi quand elle est nécessaire.</span></li>
-  <li>{I['check']}<span><b style="color:#fff">Photos bienvenues</b><br>Elles permettent souvent de chiffrer sans se déplacer.</span></li>
+  <li>{I['check']}<span><b style="color:#fff">Photos bienvenues</b><br>Elles aident à préparer la visite et le devis.</span></li>
   <li>{I['check']}<span><b style="color:#fff">Crédit d’impôt</b><br>50 % sur le nettoyage de vitres des particuliers, avec l’avance immédiate.</span></li>
  </ul>
  <div class="contact-lines"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a><a href="mailto:{EMAIL}">{I['mail']}{EMAIL}</a><div>{I['clock']}<span style="font-weight:500">Téléphone : lun.–sam. 6 h–23 h, dim. 8 h–20 h</span></div></div>
 </div>
-<form class="form-card devis rv" id="form-devis" method="post" action="{u('contact.php')}" enctype="multipart/form-data"{preview_attr}>
+{{FORM_START}}<form class="form-card devis rv" id="form-devis" method="post" action="{u('contact.php')}" enctype="multipart/form-data"{preview_attr}>
  <h3>Votre projet en 3 étapes</h3>
  <div class="progress" aria-hidden="true"><span></span><span></span><span></span></div>
+ <p class="f-alert" role="alert" hidden></p>
  <input type="hidden" name="Source" value="{E(source)}">
- <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+ <input type="hidden" name="_t" value="">
+ <div class="hp" aria-hidden="true"><label>Ne pas remplir <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
  <div class="f-step">
   <fieldset><legend>Que faut-il nettoyer ?</legend><div class="opts" data-need-one>{opts}</div></fieldset>
   <p class="f-err">Choisissez au moins une prestation.</p>
   <fieldset><legend>Vous êtes</legend><div class="opts">
    <label class="opt"><input type="radio" name="Client" value="Particulier" checked><span>Particulier</span></label>
-   <label class="opt"><input type="radio" name="Client" value="Professionnel"><span>Professionnel</span></label>
-   <label class="opt"><input type="radio" name="Client" value="Syndic / copropriété"><span>Syndic / copropriété</span></label></div></fieldset>
+   <label class="opt"><input type="radio" name="Client" value="Professionnel"><span>Professionnel</span></label></div></fieldset>
   <div class="f-nav"><button class="btn btn-primary" type="button" data-next>Continuer {I['arrow']}</button></div>
  </div>
  <div class="f-step">
@@ -382,8 +383,15 @@ def quote_form(source, preset=None, commune='', title='Votre devis gratuit', nav
   <p class="consent">Vos données servent uniquement à répondre à votre demande. <a href="{u('confidentialite/')}">Confidentialité</a>.</p>
  </div>
  {note}
-</form>
+</form>{{FORM_END}}
 </div></section>"""
+    return _split_form(out, bare)
+
+def _split_form(html_, bare):
+    if not bare:
+        return html_.replace('{FORM_START}', '').replace('{FORM_END}', '')
+    a = html_.index('{FORM_START}') + len('{FORM_START}'); b = html_.index('{FORM_END}')
+    return '<div id="devis">' + html_[a:b] + '</div>'
 
 def page(path, title, desc, body, image='fred-perche', schema=None, current=''):
     full = head(title, desc, path, image, schema) + header(current) + body + footer()
@@ -414,19 +422,19 @@ def build_home():
     cities = ''.join(f'<a class="city" href="{u(c["slug"] + "/")}">{I["pin"]}{E(c["name"])}</a>' for c in CITIES)
     others = ', '.join(z for z in ZONE_ALL if z not in [c['name'] for c in CITIES])
     faq = [
-        ("Combien coûte un nettoyage de vitres ?", "Le prix dépend du nombre de vitres, de leur taille, de l’accès et de la fréquence. Envoyez quelques photos : vous recevez un devis précis sous 24 h. Pour les particuliers, le crédit d’impôt divise la facture par deux."),
+        ("Combien coûte un nettoyage de vitres ?", "Le prix dépend du nombre de vitres, de leur taille, de l’accès et de la fréquence. Nous vous répondons sous 24 h pour convenir d’un passage et établir le devis. Pour les particuliers, le crédit d’impôt divise la facture par deux."),
         ("Le crédit d’impôt s’applique-t-il à toutes vos prestations ?", "Il concerne le nettoyage de vitres au domicile des particuliers : avec l’avance immédiate de l’Urssaf, vous ne réglez que 50 %. La toiture, la façade et la terrasse n’y ouvrent pas droit."),
         ("Comment se passe un devis pour une toiture ou une façade ?", "Nous passons voir la toiture ou la façade, sans engagement : état des tuiles ou de l’enduit, surface, accès. Vous recevez ensuite un devis détaillé."),
         ("Dans quelles communes intervenez-vous ?", "Aix-en-Provence et le Pays d’Aix, Martigues, la Côte Bleue (Carry-le-Rouet, Sausset-les-Pins, Ensuès-la-Redonne), Châteauneuf-les-Martigues, Bouc-Bel-Air, Gardanne, et le Sud Luberon jusqu’à Pertuis et Cadenet."),
         ("Comment faites-vous pour les vitres en hauteur ?", "Nous utilisons une perche télescopique alimentée en eau pure, depuis le sol. Pour les Velux et les accès délicats, nous travaillons avec un harnais."),
-        ("Travaillez-vous pour les entreprises ?", "Oui : commerces, bureaux, cabinets, syndics et artisans pour les fins de chantier. Passages planifiés chaque semaine, tous les quinze jours ou chaque mois, hors horaires d’ouverture si besoin."),
+        ("Travaillez-vous pour les entreprises ?", "Oui : commerces, bureaux, cabinets et artisans pour les fins de chantier. Passages planifiés chaque semaine, tous les quinze jours ou chaque mois, hors horaires d’ouverture si besoin."),
     ]
     body = f"""
 <section class="hero"><div class="wrap hero-grid">
  <div>
-  <span class="kicker">{I['spark']}Pays d’Aix · Côte Bleue · Sud Luberon</span>
+  <span class="kicker">{I['spark']}Pays d’Aix · Côte Bleue · Sud Luberon</span><a class="m-rating" href="{GMB_URL}" target="_blank" rel="noopener">{G_LOGO}{stars()} {RATING} <span>· {REVIEW_COUNT} avis Google</span></a>
   <h1>Nettoyage de vitres, toitures et façades <em>autour d’<span class="nw">Aix-en-Provence</span></em></h1>
-  <p class="lead">Fenêtres et baies vitrées, toitures, façades, mais aussi vérandas, vitrines et terrasses : nous intervenons chez les particuliers et les professionnels, avec le matériel adapté à chaque surface.</p>
+  <p class="lead">Fenêtres, toitures et façades, mais aussi vérandas, vitrines et terrasses, chez les particuliers comme chez les professionnels.</p>
   <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Demander mon devis</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div>
   {proof_list()}
  </div>
@@ -444,13 +452,13 @@ def build_home():
 </div></section>
 {reviews_section(featured, more=rest)}
 <section class="sec"><div class="wrap">
- {sec_head('Avant / après', 'Le résultat, <em>en images</em>', 'Glissez le curseur pour comparer.')}
- <div class="ba-grid">
-  {before_after('toiture-avant', 'toiture-apres', 'Toiture en tuiles, nettoyage et traitement')}
-  <div class="ba-side">
-   <figure class="photo-card rv" style="margin:0">{img('avant-apres-vitre', 'Fenêtre à moitié nettoyée : avant et après', '(max-width:1080px) 100vw, 480px')}<figcaption>Vitre : avant / après</figcaption></figure>
-   <figure class="photo-card rv" style="margin:0">{img('terrasse-granito', 'Terrasse en granito, zone nettoyée et zone d’origine', '(max-width:1080px) 100vw, 480px')}<figcaption>Terrasse en granito</figcaption></figure>
-  </div>
+ {sec_head('Le résultat', 'Des surfaces nettes, <em>en images</em>', 'Photos prises par Frédéric sur ses chantiers.')}
+ <div class="proofs">
+  <figure class="photo-card rv">{img('avant-apres-vitre', 'Fenêtre à moitié nettoyée : avant et après', '(max-width:760px) 100vw, 50vw')}<figcaption>Vitre : avant / après</figcaption></figure>
+  <figure class="photo-card rv">{img('terrasse-granito', 'Terrasse en granito, zone nettoyée et zone d’origine', '(max-width:760px) 100vw, 25vw')}<figcaption>Terrasse : zone nettoyée en bas</figcaption></figure>
+  <figure class="photo-card rv">{img('veranda-toit-apres', 'Toit de véranda après nettoyage', '(max-width:760px) 100vw, 25vw')}<figcaption>Toit de véranda</figcaption></figure>
+  <figure class="photo-card rv">{img('avant-apres-vitre2', 'Vitre avant et après nettoyage', '(max-width:760px) 100vw, 25vw')}<figcaption>Baie : avant / après</figcaption></figure>
+  <figure class="photo-card rv">{img('garde-corps-mer', 'Garde-corps en verre face à la mer', '(max-width:760px) 100vw, 25vw')}<figcaption>Garde-corps, Côte Bleue</figcaption></figure>
  </div>
 </div></section>
 <section class="sec sec-alt"><div class="wrap">
@@ -462,8 +470,8 @@ def build_home():
   <ul><li>{I['check']}Crédit d’impôt de 50 % sur le nettoyage de vitres</li><li>{I['check']}Avance immédiate : vous ne payez que votre part</li><li>{I['check']}Passage ponctuel ou régulier, selon votre exposition</li></ul>
   <div class="price-ex"><span>Prestation vitres facturée</span><s>100 €</s><span>vous réglez</span><b>50 €</b></div>
   <a class="btn btn-primary" href="{u('service/fenetres-chassis/')}">Nettoyage de vitres {I['arrow']}</a></div>
- <div class="panel dark rv"><h3>Professionnels</h3><p>Commerces, bureaux, cabinets, syndics, artisans du bâtiment.</p>
-  <ul><li>{I['check']}Vitrines entretenues chaque semaine, quinzaine ou mois</li><li>{I['check']}Interventions avant l’ouverture ou après la fermeture</li><li>{I['check']}Nettoyage de fin de chantier avant remise des clés</li><li>{I['check']}Facture au nom de l’entreprise ou de la copropriété</li></ul>
+ <div class="panel dark rv"><h3>Professionnels</h3><p>Commerces, bureaux, cabinets, artisans du bâtiment.</p>
+  <ul><li>{I['check']}Vitrines entretenues chaque semaine, quinzaine ou mois</li><li>{I['check']}Interventions avant l’ouverture ou après la fermeture</li><li>{I['check']}Nettoyage de fin de chantier avant remise des clés</li><li>{I['check']}Facture au nom de l’entreprise</li></ul>
   <a class="btn btn-white" href="{u('service/vitrines-de-commerce/')}">Vitrines et locaux pro {I['arrow']}</a></div>
 </div></section>
 <section class="sec sec-alt"><div class="wrap about">
@@ -494,8 +502,9 @@ def build_home():
          body, schema=schema, current='home')
 
 def build_service(s):
-    revs = reviews_for(s['review_tags'], 6) if s['review_tags'] else [r for r in REVIEWS if len(r['t']) > 140][:6]
-    rev_title = f'Ce qu’en disent <em>nos clients</em>' if s['review_tags'] else f'Le même soin, <em>noté {RATING}/5</em>'
+    common = ['Madjid', 'Christine P.', 'Nathalie E.', 'Marie-Annick L.', 'Christian S.', 'Martine D.']
+    revs = reviews_for(s['review_tags'], 6) if s['review_tags'] else [r for n in common for r in REVIEWS if r['n'] == n]
+    rev_title = f'Ce qu’en disent <em>nos clients</em>' if s['review_tags'] else f'Ponctualité et soin, <em>notés {RATING}/5</em>'
     parts = []
     if s.get('signs'):
         parts.append(f'<section class="sec"><div class="wrap">{sec_head("Les signes", "Quand faut-il <em>nettoyer sa toiture</em> ?")}{tiles(s["signs"], four=True)}</div></section>')
@@ -503,25 +512,20 @@ def build_service(s):
         parts.append(f'<section class="sec{" sec-alt" if s.get("signs") else ""}"><div class="wrap">{sec_head("Ce qui est compris", "Le détail <em>de la prestation</em>")}{tiles(s["includes"])}</div></section>')
     if s.get('steps_custom'):
         parts.append(f'<section class="sec sec-alt"><div class="wrap">{sec_head("Méthode", "Les étapes <em>du chantier</em>")}{steps(s["steps_custom"])}</div></section>')
-    if s.get('beforeafter'):
-        a, b, alt = s['beforeafter']
-        side = ''.join(f'<figure class="photo-card rv" style="margin:0">{img(n, c, "(max-width:1080px) 100vw, 480px")}<figcaption>{E(c)}</figcaption></figure>' for n, c in s['gallery'][:2])
-        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Glissez pour <em>comparer</em>")}<div class="ba-grid">{before_after(a, b, alt)}<div class="ba-side">{side}</div></div></div></section>')
-        gal_rest = s['gallery'][2:]
-        if len(gal_rest) >= 2:
-            parts.append(f'<section class="sec-tight"><div class="wrap">{gallery(gal_rest, wide_first=False)}</div></section>')
+    if s.get('illus'):
+        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Le résultat attendu", "À quoi ressemble <em>une surface traitée</em>")}{gallery(s["illus"], wide_first=False)}<p class="note">Photos d’illustration.</p></div></section>')
     else:
         parts.append(f'<section class="sec"><div class="wrap">{sec_head("En images", "Des chantiers <em>récents</em>", "Photos prises sur nos interventions.")}{gallery(s["gallery"])}</div></section>')
     if s.get('extra') == 'credit':
         parts.append(f"""<section class="sec-tight"><div class="wrap split">
  <div class="panel light rv"><h3>Crédit d’impôt : <em style="color:var(--azur)">50 %</em> de la facture</h3><p>Le nettoyage de vitres au domicile d’un particulier ouvre droit au crédit d’impôt des services à la personne. Avec l’avance immédiate de l’Urssaf, la réduction est appliquée dès le paiement.</p>
   <div class="price-ex"><span>Prestation facturée</span><s>100 €</s><span>vous réglez</span><b>50 €</b></div></div>
- <div class="panel dark rv"><h3>Eau pure, zéro trace</h3><p>Pour les vitres en hauteur et les surfaces extérieures, nous utilisons une perche alimentée en eau pure : débarrassée de son calcaire, elle sèche sans laisser d’auréoles.</p>
-  <ul><li>{I['check']}Baies et fenêtres d’étage depuis le sol</li><li>{I['check']}Pas d’échelle contre vos menuiseries</li><li>{I['check']}Utile en bord de mer contre le voile salé</li></ul></div>
+ <div class="panel dark rv"><h3>Eau pure, sans auréoles</h3><p>Pour les vitres en hauteur et les surfaces extérieures, nous utilisons une perche alimentée en eau pure : débarrassée de son calcaire, elle sèche sans laisser d’auréoles.</p>
+  <ul><li>{I['check']}Baies et fenêtres d’étage depuis le sol</li><li>{I['check']}Séchage sans traces de calcaire</li><li>{I['check']}Utile en bord de mer contre le voile salé</li></ul></div>
 </div></section>""")
     if s.get('sectors'):
         chips = ''.join(f'<span class="chip">{E(x)}</span>' for x in s['sectors'])
-        parts.append(f'<section class="sec-tight"><div class="wrap">{sec_head("Secteurs", "Ils nous confient <em>leurs vitrines</em>")}<div class="sectors rv">{chips}</div></div></section>')
+        parts.append(f'<section class="sec-tight"><div class="wrap">{sec_head("Secteurs", "Secteurs <em>où nous intervenons</em>")}<div class="sectors rv">{chips}</div></div></section>')
     if not s.get('steps_custom'):
         parts.append(f'<section class="sec sec-alt"><div class="wrap">{sec_head("Déroulé", "Comment ça se passe")}{steps()}</div></section>')
     parts.append(reviews_section(revs, rev_title, alt=False))
@@ -532,9 +536,9 @@ def build_service(s):
 <section class="page-hero"><div class="wrap">
  {crumbs([("Prestations", "#services"), (s['nav'], s['url'])])}
  <div class="ph-grid">
-  <div><span class="kicker">{I['spark']}{E(s['kicker'])}</span><h1>{s['h1']}</h1><p class="lead">{E(s['lead'])}</p>
+  <div><span class="kicker">{I['spark']}{E(s['kicker'])}</span><a class="m-rating" href="{GMB_URL}" target="_blank" rel="noopener">{G_LOGO}{stars()} {RATING} <span>· {REVIEW_COUNT} avis Google</span></a><h1>{s['h1']}</h1><p class="lead">{E(s['lead'])}</p>
    <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Devis gratuit</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div>
-   {proof_list([f'{RATING}/5 sur {REVIEW_COUNT} avis Google', 'Réponse sous 24 h', 'Visite gratuite' if s['key'] in ('toiture','facade') else ('Crédit d’impôt 50 %' if s['key'] in ('vitres','veranda') else 'Particuliers et professionnels')])}</div>
+   {proof_list([f'{RATING}/5 sur {REVIEW_COUNT} avis Google', 'Réponse sous 24 h', 'Visite gratuite' if s['key'] in ('toiture','facade') else ('Crédit d’impôt 50 %' if s['key'] == 'vitres' else ('Verre ou polycarbonate' if s['key'] == 'veranda' else 'Particuliers et professionnels'))])}</div>
   <div class="ph-photo">{img(s['hero'], s['hero_alt'], '(max-width:1080px) 100vw, 520px', eager=True)}{float_rating()}</div>
  </div>
 </div></section>
@@ -555,7 +559,7 @@ def build_city(c):
     n = c['name']
     a_n = ('à ' + n) if not n.startswith('La ') else ('à ' + n)
     faq = [
-        (f"Intervenez-vous à {n} ?", f"Oui, {n} fait partie de nos communes d’intervention régulières, ainsi que {', '.join(c['near'][:3])}. Le devis est gratuit."),
+        (f"Intervenez-vous à {n} ?", f"Oui, nous intervenons à {n} et dans les communes voisines. Le devis est gratuit."),
         ("Sous quel délai pouvez-vous passer ?", "Nous répondons sous 24 h. Le délai d’intervention dépend de la saison et de la tournée ; nous vous proposons une date dès le devis accepté."),
         ("Le crédit d’impôt s’applique-t-il ?", "Oui pour le nettoyage de vitres au domicile d’un particulier : avec l’avance immédiate, vous réglez 50 % de la facture."),
         (f"Quelles autres prestations proposez-vous {a_n} ?", "Vérandas, vitrines et locaux professionnels, terrasses et garde-corps, toitures et façades, nettoyage de fin de chantier."),
@@ -564,7 +568,7 @@ def build_city(c):
 <section class="page-hero"><div class="wrap">
  {crumbs([("Zones", "#zone"), (n, c['slug'] + '/')])}
  <div class="ph-grid">
-  <div><span class="kicker">{I['pin']}Laveur de vitres · {E(c['cp'])}</span><h1>Nettoyage de vitres <em>{E(a_n)}</em></h1><p class="lead">{E(c['intro'])}</p>
+  <div><span class="kicker">{I['pin']}Laveur de vitres · {E(c['cp'])}</span><a class="m-rating" href="{GMB_URL}" target="_blank" rel="noopener">{G_LOGO}{stars()} {RATING} <span>· {REVIEW_COUNT} avis Google</span></a><h1>Nettoyage de vitres <em>{E(a_n)}</em></h1><p class="lead">{E(c['intro'])}</p>
    <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Devis gratuit</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div>
    {proof_list()}</div>
   <div class="ph-photo">{img(c['photo'], c['photo_alt'], '(max-width:1080px) 100vw, 520px', eager=True)}{float_rating()}</div>
@@ -575,7 +579,7 @@ def build_city(c):
 {reviews_section(revs, f'Ils nous ont fait <em>confiance</em>', alt=False)}
 <section class="sec sec-alt"><div class="wrap zone">
  <div class="rv">{eyebrow('Secteur')}<h2>{E(n)} <em>et alentours</em></h2>
-  {f'<p>Quartiers et hameaux où nous intervenons :</p><div class="sectors" style="margin-bottom:18px">{areas}</div>' if areas else ''}
+  {f'<p>Dans tous les quartiers, par exemple :</p><div class="sectors" style="margin-bottom:18px">{areas}</div>' if areas else ''}
   <p>Communes voisines :</p><div class="sectors" style="margin-bottom:22px">{near}</div>
   <p>Autres pages de la zone :</p><div class="city-grid">{links}</div></div>
  <div class="map rv">{map_svg()}</div>
@@ -593,11 +597,11 @@ def build_realisations():
         ('Vitres et baies vitrées', [('fred-perche','Baie vitrée à la perche'),('baie-platanes','Verrière d’angle'),('vitre-mousse','Mouillage avant raclage'),('rail-baie','Rail de baie coulissante'),('baie-maison','Baie de maison'),('fenetres-loft','Fenêtres d’atelier'),('vitre-velux-toit','Velux sur tuiles canal'),('baies-pelissanne','Baies vitrées, Pélissanne')]),
         ('Vérandas', [('veranda-jacuzzi','Véranda avec spa, Carry-le-Rouet'),('veranda-fuveau','Véranda, Fuveau'),('veranda-toit','Toit de véranda'),('veranda-salle','Véranda salle à manger'),('veranda-restaurant','Véranda de restaurant'),('veranda-jardin','Véranda sur jardin'),('veranda-toit-apres','Toit de véranda après nettoyage'),('verriere-atelier','Verrière d’atelier')]),
         ('Commerces et locaux', [('vitrine-pertuis','Restaurant, Pertuis'),('vitrine-supermarche','Supermarché, Gardanne'),('vitrine-velo','Magasin de vélos'),('vitrine-montres','Horlogerie'),('local-fin-chantier','Fin de chantier, local pro'),('cabinet-vert','Cabinet'),('vitrine-cafe','Café-restaurant'),('local-pro','Local d’activité')]),
-        ('Garde-corps et terrasses', [('garde-corps-mer','Garde-corps vue mer'),('garde-corps-aix','Garde-corps de piscine, Aix-en-Provence'),('garde-corps-piscine','Garde-corps de piscine'),('terrasse-granito','Terrasse en granito'),('terrasse-escalier','Terrasse et garde-corps à câbles'),('terrasse-machine','Dalle nettoyée à la machine'),('garde-corps-piscine2','Piscine et garde-corps'),('baie-terrasse-bois','Baie sur terrasse bois')]),
+        ('Garde-corps et terrasses', [('garde-corps-mer','Garde-corps vue mer'),('garde-corps-aix','Garde-corps de piscine, Aix-en-Provence'),('garde-corps-piscine','Garde-corps de piscine'),('terrasse-granito','Terrasse en granito'),('terrasse-escalier','Terrasse et garde-corps à câbles'),('terrasse-machine','Dalle nettoyée à la machine'),('garde-corps-piscine2','Piscine et garde-corps'),('velux-tuiles','Velux sur tuiles canal')]),
     ]
     secs = ''
     for k, (t, items) in enumerate(groups):
-        secs += f'<section class="sec{"-tight" if k else ""}{" sec-alt" if k % 2 else ""}"><div class="wrap"><h2 class="rv">{E(t)}</h2>{gallery(items, wide_first=False)}</div></section>'
+        secs += f'<section class="sec-tight{" sec-alt" if k % 2 else ""}"><div class="wrap"><h2 class="rv">{E(t)}</h2>{gallery(items, wide_first=False)}</div></section>'
     body = f"""
 <section class="page-hero"><div class="wrap">{crumbs([("Réalisations", "nos-realisations/")])}
  <div style="max-width:760px"><span class="kicker">{I['spark']}Bouches-du-Rhône et Sud Luberon</span><h1>Nos réalisations <em>en images</em></h1>
@@ -621,7 +625,7 @@ def build_about():
    <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Demander un devis</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div>
  </div></div></section>
 <section class="sec sec-alt"><div class="wrap">{sec_head('Engagements', 'Ce sur quoi <em>vous pouvez compter</em>')}
-{tiles([('Ponctualité', 'Les horaires convenus sont respectés, et vous êtes prévenu en cas d’imprévu.'),('Contrôle qualité', 'Chaque intervention se termine par une vérification. Si le résultat ne vous convient pas, nous repassons gratuitement.'),('Devis sous 24 h', 'Un devis détaillé et gratuit, sur photos ou après visite.'),('Un seul interlocuteur', 'La même personne au téléphone, sur le devis et sur le chantier.'),('Connaissance du terrain', 'Mistral, embruns, pins, calcaire : les produits et la méthode s’adaptent à chaque situation.'),('Crédit d’impôt', 'Facturation via l’avance immédiate de l’Urssaf pour le nettoyage de vitres des particuliers.')])}
+{tiles([('Ponctualité', 'Les horaires convenus sont respectés, et vous êtes prévenu en cas d’imprévu.'),('Contrôle qualité', 'Chaque intervention se termine par une vérification. Si le résultat ne vous convient pas, nous repassons gratuitement.'),('Réponse sous 24 h', 'Un devis détaillé et gratuit, établi après une visite ou, pour un petit chantier, sur photos.'),('Un seul interlocuteur', 'La même personne au téléphone, sur le devis et sur le chantier.'),('Connaissance du terrain', 'Mistral, embruns, pins, calcaire : les produits et la méthode s’adaptent à chaque situation.'),('Crédit d’impôt', 'Facturation via l’avance immédiate de l’Urssaf pour le nettoyage de vitres des particuliers.')])}
 </div></section>
 {reviews_section([r for r in REVIEWS if 'Frédéric' in r['t'] and len(r['t']) > 80][:6], 'Ce que les clients <em>disent de Frédéric</em>', alt=False)}
 {cta_band()}
@@ -632,19 +636,20 @@ def build_about():
          body, image='fred-portrait', schema=[org_schema(), crumbs_schema([("Accueil", ""), ("À propos", "a-propos/")])])
 
 def build_contact():
-    hours = ''.join(f'<li>{a} : {b}</li>' for a, b in HOURS_PHONE)
     body = f"""
 <section class="page-hero"><div class="wrap">{crumbs([("Contact", "contact-entreprise-de-nettoyage-aix-en-provence/")])}
- <div style="max-width:760px"><span class="kicker">{I['phone']}Réponse sous 24 h</span><h1>Contacter <em>Novéo Clean Services</em></h1>
- <p class="lead">Un devis, une question, un conseil ? Frédéric vous répond directement, par téléphone, SMS, WhatsApp ou e-mail.</p></div>
- <div class="tiles four" style="margin-top:34px">
-  <a class="tile" href="tel:{PHONE_INTL}" style="color:inherit;text-decoration:none"><span class="ic">{I['phone']}</span><h3>{PHONE}</h3><p>Appel ou SMS, du lundi au dimanche.</p></a>
-  <a class="tile" href="{WHATSAPP}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><span class="ic">{I['wa']}</span><h3>WhatsApp</h3><p>Pratique pour envoyer des photos.</p></a>
-  <a class="tile" href="mailto:{EMAIL}" style="color:inherit;text-decoration:none"><span class="ic">{I['mail']}</span><h3>E-mail</h3><p>{EMAIL}</p></a>
-  <div class="tile"><span class="ic">{I['clock']}</span><h3>Horaires</h3><p>Téléphone : lun.–sam. 6 h–23 h, dim. 8 h–20 h. {HOURS_WORK}.</p></div>
+ <div class="ph-grid contact-grid">
+  <div><span class="kicker">{I['phone']}Réponse sous 24 h</span><h1>Contacter <em>Novéo Clean Services</em></h1>
+   <p class="lead">Un devis, une question, un conseil ? Frédéric vous répond directement, par téléphone, SMS, WhatsApp ou e-mail.</p>
+   <div class="tiles contact-tiles">
+    <a class="tile" href="tel:{PHONE_INTL}"><span class="ic">{I['phone']}</span><h2 class="h3">{PHONE}</h2><p>Appel ou SMS, du lundi au dimanche.</p></a>
+    <a class="tile" href="{WHATSAPP}" target="_blank" rel="noopener"><span class="ic">{I['wa']}</span><h2 class="h3">WhatsApp</h2><p>Pratique pour envoyer des photos.</p></a>
+    <a class="tile" href="mailto:{EMAIL}"><span class="ic">{I['mail']}</span><h2 class="h3">E-mail</h2><p>{EMAIL}</p></a>
+    <div class="tile"><span class="ic">{I['clock']}</span><h2 class="h3">Horaires</h2><p>Téléphone : lun.–sam. 6 h–23 h, dim. 8 h–20 h. {HOURS_WORK}.</p></div>
+   </div></div>
+  {quote_form('Contact', bare=True)}
  </div>
 </div></section>
-{quote_form('Contact')}
 """
     page('contact-entreprise-de-nettoyage-aix-en-provence/', 'Contact et devis gratuit | Novéo Clean Services, Aix-en-Provence',
          f'Contactez Novéo Clean Services : {PHONE} (appel, SMS, WhatsApp) ou formulaire de devis. Réponse sous 24 h, du Pays d’Aix à la Côte Bleue.',
@@ -688,27 +693,32 @@ def build_blog():
     page('blog/', 'Conseils d’entretien des vitres et vérandas | Novéo Clean Services', 'Conseils pour entretenir vitres, vérandas et vitrines en Provence : fréquence, méthode, vitres en hauteur, préparation des fêtes.', body)
 
 def build_legal():
-    host = 'LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris – lws.fr <span class="todo">à confirmer à la mise en ligne</span>'
+    lines = [BRAND, f"{OWNER}, {LEGAL_FORM.lower()}", f"SIRET : {SIRET}"]
+    if RNE: lines.append(f"Immatriculation : {RNE}")
+    if TVA: lines.append(TVA)
+    lines += [f"Activité (NAF) : {NAF}", f"Siège : {SIEGE}", f"Téléphone : {PHONE}", f'E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a>']
+    med = f"<h2>Médiation de la consommation</h2><p>En cas de litige, le client consommateur peut recourir gratuitement au médiateur de la consommation : {MEDIATEUR}.</p>" if MEDIATEUR else ''
     body = f"""
 <section class="page-hero"><div class="wrap legal">{crumbs([("Mentions légales", "mentions-legales/")])}<h1>Mentions <em>légales</em></h1></div></section>
 <section class="sec-tight"><div class="wrap legal">
 <h2>Éditeur du site</h2>
-<p>{BRAND}<br>{OWNER}, {LEGAL_FORM.lower()}<br>SIRET : {SIRET}<br>Activité (NAF) : {NAF}<br>Adresse : <span class="todo">adresse du siège à confirmer</span><br>Téléphone : {PHONE}<br>E-mail : <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>{'<br>'.join(lines)}</p>
 <p>Directeur de la publication : {OWNER}.</p>
-<h2>Hébergement</h2><p>{host}</p>
+<h2>Hébergement</h2><p>LWS (Ligne Web Services), 10 rue Penthièvre, 75008 Paris – <a href="https://www.lws.fr" rel="noopener">lws.fr</a></p>
 <h2>Propriété intellectuelle</h2><p>Les textes, photos et éléments graphiques de ce site sont la propriété de {BRAND} ou utilisés avec autorisation. Toute reproduction sans accord préalable est interdite.</p>
-<h2>Avis clients</h2><p>Les avis affichés proviennent de la fiche Google de l’entreprise. Ils sont reproduits sans modification de fond ; les noms sont abrégés.</p>
-<h2>Médiation de la consommation</h2><p>Conformément au Code de la consommation, le client peut recourir gratuitement à un médiateur de la consommation. <span class="todo">Nom et coordonnées du médiateur à compléter</span></p>
+<h2>Avis clients</h2><p>Les avis affichés proviennent de la fiche Google de l’entreprise. L’orthographe a été corrigée et les noms sont abrégés.</p>
+{med}
 </div></section>"""
     page('mentions-legales/', 'Mentions légales | Novéo Clean Services', 'Mentions légales du site Novéo Clean Services : éditeur, hébergeur, propriété intellectuelle.', body)
     body = f"""
 <section class="page-hero"><div class="wrap legal">{crumbs([("Confidentialité", "confidentialite/")])}<h1>Politique de <em>confidentialité</em></h1></div></section>
 <section class="sec-tight"><div class="wrap legal">
 <h2>Responsable du traitement</h2><p>{OWNER}, {BRAND}, SIRET {SIRET}. Contact : <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
-<h2>Données collectées</h2><p>Lorsque vous remplissez le formulaire de devis : nom, téléphone, e-mail (facultatif), commune et code postal, description du besoin et photos éventuelles. Ces données servent uniquement à répondre à votre demande et à établir un devis.</p>
-<h2>Durée de conservation</h2><p>Les demandes sans suite sont supprimées au plus tard trois ans après le dernier contact. Les données des clients sont conservées le temps nécessaire à la relation commerciale et aux obligations comptables.</p>
+<h2>Données collectées et finalité</h2><p>Lorsque vous remplissez le formulaire de devis : nom, téléphone, e-mail (facultatif), commune et code postal, description du besoin et photos éventuelles. Ces données servent uniquement à répondre à votre demande et à établir un devis. L’adresse IP de l’envoi est enregistrée avec la demande, pour lutter contre les envois abusifs.</p>
+<h2>Base légale</h2><p>Le traitement repose sur votre demande : il est nécessaire aux mesures précontractuelles (réponse et devis) que vous sollicitez.</p>
+<h2>Durée de conservation</h2><p>Les demandes sans suite, photos comprises, sont supprimées au plus tard trois ans après le dernier contact. Les données des clients sont conservées le temps nécessaire à la relation commerciale et aux obligations comptables.</p>
 <h2>Destinataires</h2><p>Les données ne sont ni vendues ni cédées. Elles sont traitées par {BRAND} et par ses prestataires techniques (hébergement, messagerie) pour le seul fonctionnement du service.</p>
-<h2>Mesure d’audience</h2><p>Le site peut utiliser des outils de mesure d’audience et de suivi des demandes de devis (Google Tag Manager, Google Analytics, Google Ads). Lorsque ces outils déposent des cookies non essentiels, votre consentement est demandé au préalable.</p>
+<h2>Cookies et mesure d’audience</h2><p>Le site ne dépose aujourd’hui aucun cookie de mesure d’audience ou de publicité. Si de tels outils sont ajoutés (par exemple Google Analytics ou Google Ads), votre consentement sera demandé au préalable par un bandeau, et cette page sera mise à jour, y compris sur les éventuels transferts de données hors de l’Union européenne.</p>
 <h2>Vos droits</h2><p>Vous pouvez accéder à vos données, les rectifier, les supprimer ou vous opposer à leur traitement en écrivant à <a href="mailto:{EMAIL}">{EMAIL}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
 </div></section>"""
     page('confidentialite/', 'Politique de confidentialité | Novéo Clean Services', 'Comment Novéo Clean Services traite les données transmises par le formulaire de devis.', body)
@@ -753,6 +763,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 RewriteEngine On
 RewriteCond %{{HTTPS}} off
+RewriteCond %{{HTTP:X-Forwarded-Proto}} !https
 RewriteRule ^ https://%{{HTTP_HOST}}%{{REQUEST_URI}} [L,R=301]
 RewriteCond %{{HTTP_HOST}} ^www\\.(.+)$ [NC]
 RewriteRule ^ https://%1%{{REQUEST_URI}} [L,R=301]

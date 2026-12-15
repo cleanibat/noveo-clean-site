@@ -36,6 +36,9 @@ MAP = {
   'vitrine-pertuis':    ('img/IMG-20250923-WA0018-Copie.webp', None),
   'baies-pelissanne':   ('img/pelissane.jpg', None),
   'garde-corps-aix':    ('img/IMG-20250923-WA0007.webp', None),
+  'facade-enduit-rose': ('gmb/g53.jpg', None),
+  'facade-beige':       ('gmb/g68.jpg', None),
+  'facade-pierre':      ('gmb/g18.jpg', None),
   # Vérandas
   'veranda-jacuzzi':    ('img/veranda-projet.jpg', None),
   'veranda-salle':      ('gmb/g08.jpg', None),
@@ -97,8 +100,9 @@ for name, (rel, crop) in MAP.items():
         w, h = im.size; im = im.crop((int(crop[0]*w), int(crop[1]*h), int(crop[2]*w), int(crop[3]*h)))
     w, h = im.size; meta[name] = [w, h]
     for W in WIDTHS:
-        if W > w and W != WIDTHS[0]: continue
-        r = im if W >= w else im.resize((W, round(h * W / w)), Image.LANCZOS)
-        r.save(os.path.join(OUT, f'{name}-{W}.webp'), 'WEBP', quality=76, method=6)
+        if W >= w:  # image plus petite que ce palier : on garde sa taille d'origine sous ce nom, et on s'arrête
+            im.save(os.path.join(OUT, f'{name}-{W}.webp'), 'WEBP', quality=76, method=6)
+            break
+        im.resize((W, round(h * W / w)), Image.LANCZOS).save(os.path.join(OUT, f'{name}-{W}.webp'), 'WEBP', quality=76, method=6)
 json.dump(meta, open(os.path.join(OUT, 'sizes.json'), 'w'), indent=0)
 print(len(meta), 'images')
