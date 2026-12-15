@@ -371,7 +371,7 @@ legend{font:700 .95rem var(--sans);color:var(--ink);margin-bottom:12px;padding:0
 /* Responsive */
 @media (max-width:1080px){
   .nav,.hdr-cta .hdr-tel{display:none}
-  .burger{display:inline-flex}
+  .burger{display:inline-flex;margin-left:0}
   .hdr-cta{margin-left:auto}
   .hero-grid,.ph-grid,.about,.zone,.quote,.reviews-grid,.ba-grid{grid-template-columns:1fr}
   .ba-grid>.ba{aspect-ratio:4/3;height:auto;min-height:0}
