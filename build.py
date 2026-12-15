@@ -115,7 +115,7 @@ def org_schema():
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": DOMAIN + "/#entreprise",
         "name": BRAND, "url": DOMAIN + "/", "telephone": PHONE_INTL, "email": EMAIL,
         "image": img_url('fred-perche'), "logo": absu('assets/img/logo-noveo.png'),
-        "description": "Artisan laveur de vitres : vitres, baies vitrées, vérandas, vitrines, toitures, façades et terrasses autour d'Aix-en-Provence.",
+        "description": "Nettoyage de vitres et baies vitrées, toitures et façades, vérandas, vitrines et terrasses autour d'Aix-en-Provence.",
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "postalCode": POSTCODE, "addressLocality": CITY, "addressRegion": "Provence-Alpes-Côte d'Azur", "addressCountry": "FR"},
         "geo": {"@type": "GeoCoordinates", "latitude": GEO[0], "longitude": GEO[1]},
         "areaServed": [{"@type": "City", "name": c} for c in ZONE_ALL],
@@ -181,7 +181,7 @@ def footer():
  <div class="wrap ftr-grid">
   <div>
    <a class="logo" href="{u()}"><img src="{u('assets/img/logo-noveo-blanc.webp')}" width="600" height="223" alt="{BRAND}" loading="lazy"></a>
-   <p>Artisan laveur de vitres et nettoyage extérieur : vitres, vérandas, vitrines, toitures, façades et terrasses, pour les particuliers et les professionnels.</p>
+   <p>Nettoyage de vitres, toitures et façades, mais aussi vérandas, vitrines et terrasses, pour les particuliers et les professionnels.</p>
    <a class="ftr-rating" href="{GMB_URL}" rel="noopener" target="_blank">{G_LOGO} {RATING}/5 {stars()} <span style="font-weight:500;color:#9fb0c6">{REVIEW_COUNT} avis</span></a>
   </div>
   <div><h4>Prestations</h4><ul>{svc}</ul></div>
@@ -280,7 +280,7 @@ def faq_block(faq, title='Questions fréquentes'):
     items = ''.join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q, a in faq)
     return f'<section class="sec"><div class="wrap">{sec_head("FAQ", title, center=True)}<div class="faq">{items}</div></div></section>'
 
-def cta_band(title='Un devis pour vos vitres, votre véranda ou votre toit ?', text='Réponse sous 24 h. Appel, SMS ou WhatsApp : c’est Frédéric qui répond.'):
+def cta_band(title='Un devis pour vos vitres, votre toiture ou votre façade ?', text='Réponse sous 24 h. Appel, SMS ou WhatsApp : c’est Frédéric qui répond.'):
     return f"""<section class="sec-tight"><div class="wrap"><div class="cta-band rv"><div><h2>{title}</h2><p>{text}</p></div>
 <div class="btns"><a class="btn btn-white" href="#devis">{I['doc']}Demander un devis</a><a class="btn btn-wa" href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a></div></div></div></section>"""
 
@@ -403,9 +403,9 @@ def crumbs(items):
 def build_home():
     bento = ''
     for k, s in enumerate(SERVICES):
-        big = ' big' if k < 2 else ''
+        big = ' big' if k < 3 else ''
         badge = f'<span class="badge{" new" if s["badge"]=="Nouveau" else ""}">{E(s["badge"])}</span>' if s['badge'] else ''
-        sizes = '(max-width:760px) 100vw, 50vw' if big else '(max-width:760px) 100vw, 33vw'
+        sizes = '(max-width:760px) 100vw, 33vw'
         bento += f'<a class="svc{big} rv" href="{u(s["url"])}">{img(s["img"], s["alt"], sizes)}{badge}<div class="svc-body"><h3>{E(s["nav"])}</h3><p>{E(s["card"])}</p><span class="go">Voir la prestation {I["arrow"]}</span></div></a>'
     more = ''.join(f'<a class="chip" href="{u(s["url"])}">{E(s["nav"])} {I["arrow"]}</a>' for s in SERVICES_MORE)
     q = REVIEWS[0]
@@ -416,7 +416,7 @@ def build_home():
     faq = [
         ("Combien coûte un nettoyage de vitres ?", "Le prix dépend du nombre de vitres, de leur taille, de l’accès et de la fréquence. Envoyez quelques photos : vous recevez un devis précis sous 24 h. Pour les particuliers, le crédit d’impôt divise la facture par deux."),
         ("Le crédit d’impôt s’applique-t-il à toutes vos prestations ?", "Il concerne le nettoyage de vitres au domicile des particuliers : avec l’avance immédiate de l’Urssaf, vous ne réglez que 50 %. La toiture, la façade et la terrasse n’y ouvrent pas droit."),
-        ("Nettoyez-vous aussi les toitures et les façades ?", "Oui. Nettoyage, démoussage et traitement des toitures, nettoyage des façades et bardages. Le devis se fait après une visite gratuite."),
+        ("Comment se passe un devis pour une toiture ou une façade ?", "Nous passons voir la toiture ou la façade, sans engagement : état des tuiles ou de l’enduit, surface, accès. Vous recevez ensuite un devis détaillé."),
         ("Dans quelles communes intervenez-vous ?", "Aix-en-Provence et le Pays d’Aix, Martigues, la Côte Bleue (Carry-le-Rouet, Sausset-les-Pins, Ensuès-la-Redonne), Châteauneuf-les-Martigues, Bouc-Bel-Air, Gardanne, et le Sud Luberon jusqu’à Pertuis et Cadenet."),
         ("Comment faites-vous pour les vitres en hauteur ?", "Nous utilisons une perche télescopique alimentée en eau pure, depuis le sol. Pour les Velux et les accès délicats, nous travaillons avec un harnais."),
         ("Travaillez-vous pour les entreprises ?", "Oui : commerces, bureaux, cabinets, syndics et artisans pour les fins de chantier. Passages planifiés chaque semaine, tous les quinze jours ou chaque mois, hors horaires d’ouverture si besoin."),
@@ -424,9 +424,9 @@ def build_home():
     body = f"""
 <section class="hero"><div class="wrap hero-grid">
  <div>
-  <span class="kicker">{I['spark']}Laveur de vitres · Pays d’Aix, Côte Bleue, Sud Luberon</span>
-  <h1>Nettoyage de vitres, vérandas et façades <em>autour d’<span class="nw">Aix-en-Provence</span></em></h1>
-  <p class="lead">Baies vitrées, vérandas, vitrines, et désormais toitures et façades : nous intervenons chez les particuliers et les professionnels, à la raclette ou à la perche à eau pure, pour un rendu net jusque dans les rails.</p>
+  <span class="kicker">{I['spark']}Pays d’Aix · Côte Bleue · Sud Luberon</span>
+  <h1>Nettoyage de vitres, toitures et façades <em>autour d’<span class="nw">Aix-en-Provence</span></em></h1>
+  <p class="lead">Fenêtres et baies vitrées, toitures, façades, mais aussi vérandas, vitrines et terrasses : nous intervenons chez les particuliers et les professionnels, avec le matériel adapté à chaque surface.</p>
   <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Demander mon devis</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div>
   {proof_list()}
  </div>
@@ -458,7 +458,7 @@ def build_home():
  {steps()}
 </div></section>
 <section class="sec"><div class="wrap split">
- <div class="panel light rv"><h3>Particuliers</h3><p>Maison, appartement, villa : vitres, vérandas, volets roulants, terrasses, et maintenant toiture et façade.</p>
+ <div class="panel light rv"><h3>Particuliers</h3><p>Maison, appartement, villa : vitres, toiture, façade, véranda, volets roulants et terrasse.</p>
   <ul><li>{I['check']}Crédit d’impôt de 50 % sur le nettoyage de vitres</li><li>{I['check']}Avance immédiate : vous ne payez que votre part</li><li>{I['check']}Passage ponctuel ou régulier, selon votre exposition</li></ul>
   <div class="price-ex"><span>Prestation vitres facturée</span><s>100 €</s><span>vous réglez</span><b>50 €</b></div>
   <a class="btn btn-primary" href="{u('service/fenetres-chassis/')}">Nettoyage de vitres {I['arrow']}</a></div>
@@ -489,8 +489,8 @@ def build_home():
 {quote_form('Accueil')}
 """
     schema = [org_schema(), faq_schema(faq), {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "url": DOMAIN + "/"}]
-    page('', 'Laveur de vitres à Aix-en-Provence : vitres, vérandas, toiture | Novéo Clean',
-         f'Vitres, baies vitrées, vérandas, vitrines, toitures et façades autour d’Aix-en-Provence, Martigues et la Côte Bleue. {RATING}/5 sur {REVIEW_COUNT} avis Google. Devis gratuit sous 24 h.',
+    page('', 'Nettoyage de vitres, toiture et façade à Aix-en-Provence | Novéo Clean',
+         f'Vitres et baies vitrées, toitures, façades, vérandas et vitrines autour d’Aix-en-Provence, Martigues et la Côte Bleue. {RATING}/5 sur {REVIEW_COUNT} avis Google. Devis gratuit sous 24 h.',
          body, schema=schema, current='home')
 
 def build_service(s):
@@ -617,7 +617,7 @@ def build_about():
   <div class="about-photos rv"><div class="p1">{img('fred-portrait', 'Frédéric Peres', '(max-width:1080px) 100vw, 460px', eager=True)}</div><div class="p2">{img('fred-raclette', 'Finition d’une baie vitrée', '240px')}</div></div>
   <div><span class="kicker">{I['user']}L’artisan derrière Novéo</span><h1>Frédéric Peres, <em>artisan laveur de vitres</em></h1>
    <p class="lead">Inscrit au répertoire des métiers, Frédéric réalise lui-même chaque intervention, chez les particuliers comme chez les professionnels, du Pays d’Aix à la Côte Bleue et au Sud Luberon.</p>
-   <p>Son métier : rendre la lumière aux vitres, aux vérandas et aux vitrines. Depuis peu, il nettoie aussi les toitures, les façades et les terrasses, avec la même exigence.</p>
+   <p>Vitres et baies vitrées, toitures, façades, vérandas, vitrines et terrasses : chaque surface est traitée avec la méthode et le matériel qui lui conviennent.</p>
    <div class="hero-cta"><a class="btn btn-primary" href="#devis">{I['doc']}Demander un devis</a><a class="btn btn-ghost" href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a></div></div>
  </div></div></section>
 <section class="sec sec-alt"><div class="wrap">{sec_head('Engagements', 'Ce sur quoi <em>vous pouvez compter</em>')}

@@ -177,10 +177,10 @@ SERVICES = [
   dict(
     key="toiture", url="service/nettoyage-de-toiture/", nav="Toiture", short="Toiture",
     card="Nettoyage, démoussage et traitement des tuiles, hydrofuge en option.",
-    badge="Nouveau", img="toiture-apres", alt="Toiture en tuiles rouges après nettoyage et traitement",
+    badge="", img="toiture-nettoyage", alt="Nettoyage de tuiles rouges à la machine basse pression",
     title="Nettoyage et démoussage de toiture autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de toiture basse pression, démoussage, traitement anti-mousse et hydrofuge en option. Tuiles canal, romanes, mécaniques. Visite et devis gratuits.",
-    kicker="Nouveau · Tuiles canal, romanes et mécaniques",
+    kicker="Tuiles canal, romanes et mécaniques",
     h1="Nettoyage et démoussage <em>de toiture</em>",
     lead="Mousse côté nord, lichens, traces noires sous les pins : nous nettoyons vos tuiles à basse pression, appliquons un traitement anti-mousse et proposons un hydrofuge pour espacer les entretiens.",
     hero="toiture-nettoyage", hero_alt="Nettoyage de tuiles rouges à la machine basse pression",
@@ -210,10 +210,10 @@ SERVICES = [
   dict(
     key="facade", url="service/nettoyage-des-facades-et-bardages/", nav="Façades", short="Façades",
     card="Enduits, pierre et bardages débarrassés des traces noires et des algues.",
-    badge="Nouveau", img="facade-apres", alt="Façade d’une maison après nettoyage",
+    badge="", img="facade-apres", alt="Façade d’une maison après nettoyage",
     title="Nettoyage de façades et bardages autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de façade basse pression adapté au support : enduit, pierre, bardage métal ou PVC. Traces noires, algues, pollution. Visite et devis gratuits.",
-    kicker="Nouveau · Maisons, copropriétés, locaux",
+    kicker="Maisons, copropriétés, locaux",
     h1="Nettoyage de façade, <em>l’éclat sans ravalement</em>",
     lead="Coulures, traces noires, voile vert au pied des murs : un nettoyage adapté au support redonne sa couleur à la façade, pour une fraction du prix d’un ravalement.",
     hero="facade-claire", hero_alt="Façade claire après nettoyage",
@@ -264,6 +264,10 @@ SERVICES = [
     ],
   ),
 ]
+
+# Ordre d'affichage : les 3 prestations principales d'abord (vitres, toiture, façade)
+_ORDER = ["vitres", "toiture", "facade", "veranda", "pro", "terrasse"]
+SERVICES = sorted(SERVICES, key=lambda x: _ORDER.index(x["key"]))
 
 SERVICES_MORE = [
   dict(
@@ -322,7 +326,7 @@ ALL_SERVICES = SERVICES + SERVICES_MORE
 SERVICE_BY_KEY = {s["key"]: s for s in ALL_SERVICES}
 
 # Choix proposés dans le formulaire (valeur envoyée = libellé)
-FORM_SERVICES = [("vitres","Vitres / baies vitrées"),("veranda","Véranda"),("pro","Vitrine / local pro"),("toiture","Toiture"),("facade","Façade"),("terrasse","Terrasse / garde-corps"),("chantier","Fin de chantier"),("autre","Autre")]
+FORM_SERVICES = [("vitres","Vitres / baies vitrées"),("toiture","Toiture"),("facade","Façade"),("veranda","Véranda"),("pro","Vitrine / local pro"),("terrasse","Terrasse / garde-corps"),("chantier","Fin de chantier"),("autre","Autre")]
 
 # ---------------------------------------------------------------------------
 # Pages ville conservées (mêmes adresses que l'ancien site). Les doublons « laveur-de-vitres-* »
