@@ -85,6 +85,23 @@ MAP = {
   'terrasse-bois-apres':('cb/terrasse-2-apres.webp', None),
   'allee-avant':        ('cb/allee-1-avant.webp', None),
   'allee-apres':        ('cb/allee-1-apres.webp', None),
+  # Photothèque Cleanibat (export Photos) : toiture et façade
+  'toit-action':        ('cb2/t-action.jpg', None),
+  'toit-avant1':        ('cb2/t-avant1.jpg', None),
+  'toit-apres1':        ('cb2/t-apres1.jpg', None),
+  'toit-avant2':        ('cb2/t-avant2.jpg', None),
+  'toit-apres2':        ('cb2/t-apres2.jpg', None),
+  'toit-soleil':        ('cb2/t-soleil.jpg', None),
+  'toit-olivier':       ('cb2/t-olivier.jpg', None),
+  'toit-mousse':        ('cb2/t-mousse.jpg', None),
+  'toit-orange':        ('cb2/t-orange.jpg', None),
+  'toit-echafaudage':   ('cb2/t-echafaudage.jpg', None),
+  'facade-action':      ('cb2/f-action.jpg', None),
+  'facade-propre':      ('cb2/f-propre.jpg', None),
+  'facade-propre2':     ('cb2/f-propre2.jpg', None),
+  'facade-coulures':    ('cb2/f-coulures.jpg', None),
+  'facade-pro':         ('cb2/f-pro.jpg', None),
+  'facade-bardage':     ('cb2/f-bardage.jpg', None),
 }
 import glob
 def find(rel):

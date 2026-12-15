@@ -90,6 +90,15 @@
     };
     f.querySelectorAll('[data-next]').forEach(function (b) { b.addEventListener('click', function () { if (valid(steps[i])) show(i + 1, true); }); });
     f.querySelectorAll('[data-prev]').forEach(function (b) { b.addEventListener('click', function () { show(i - 1, true); }); });
+    // Fréquence : seulement pour les vitres, vérandas et vitrines
+    var freq = f.querySelector('.fld-freq');
+    var updFreq = function () {
+      if (!freq) return;
+      var need = Array.prototype.some.call(f.querySelectorAll('input[name="Prestation[]"]:checked'), function (c) { return ['vitres', 'veranda', 'pro'].indexOf(c.dataset.k) > -1; });
+      freq.hidden = !need; freq.querySelector('select').disabled = !need;
+      freq.parentNode.classList.toggle('one', !need);
+    };
+    f.querySelectorAll('input[name="Prestation[]"]').forEach(function (c) { c.addEventListener('change', updFreq); });
     // Photos : 5 au maximum, réduites à 1 600 px avant l'envoi
     var input = f.querySelector('input[type=file]');
     if (input && window.DataTransfer) input.addEventListener('change', function () {
@@ -108,6 +117,7 @@
     // Présélection de la prestation depuis un lien ?p=toiture, et message d'erreur renvoyé par contact.php
     var q = new URLSearchParams(location.search), p = q.get('p'), er = q.get('erreur');
     if (p) { var c = f.querySelector('input[name="Prestation[]"][data-k="' + p + '"]'); if (c) c.checked = true; }
+    updFreq();
     if (er && alertBox) { alertBox.textContent = ERREURS[er] || ERREURS.envoi; alertBox.hidden = false; }
     show(0, false);
   });

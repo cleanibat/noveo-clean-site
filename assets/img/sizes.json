@@ -278,5 +278,69 @@
 "allee-apres": [
 960,
 1280
+],
+"toit-action": [
+1179,
+1214
+],
+"toit-avant1": [
+5712,
+4284
+],
+"toit-apres1": [
+5712,
+4284
+],
+"toit-avant2": [
+4284,
+5712
+],
+"toit-apres2": [
+4284,
+5712
+],
+"toit-soleil": [
+4284,
+5712
+],
+"toit-olivier": [
+4284,
+5712
+],
+"toit-mousse": [
+4284,
+5712
+],
+"toit-orange": [
+3024,
+4032
+],
+"toit-echafaudage": [
+4284,
+5712
+],
+"facade-action": [
+3024,
+4032
+],
+"facade-propre": [
+3024,
+4032
+],
+"facade-propre2": [
+3024,
+4032
+],
+"facade-coulures": [
+3024,
+4032
+],
+"facade-pro": [
+4284,
+5712
+],
+"facade-bardage": [
+4284,
+5712
 ]
 }

@@ -287,7 +287,8 @@ def cta_band(title='Un devis pour vos vitres, votre toiture ou votre façade ?',
 def gallery(items, wide_first=True):
     out = ''
     for k, (name, cap) in enumerate(items):
-        wide = ' class="wide"' if (len(items) == 2 or (wide_first and k == 0 and len(items) % 4 != 0)) else ''
+        wides = (4 - len(items) % 4) % 4  # cases élargies pour que la grille de 4 colonnes reste pleine
+        wide = ' class="wide"' if k < wides else ''
         out += f'<figure{wide}>{img(name, cap, "(max-width:760px) 50vw, 25vw")}<figcaption>{E(cap)}</figcaption></figure>'
     return f'<div class="gallery rv">{out}</div>'
 
@@ -337,6 +338,10 @@ def quote_form(source, preset=None, commune='', title='Votre devis gratuit', nav
     preview_attr = f' data-preview="{u("merci/")}"' if PREVIEW else ''
     opts = ''.join(f'<label class="opt"><input type="checkbox" name="Prestation[]" value="{E(l)}" data-k="{k}"{" checked" if k == preset else ""}><span>{E(l)}</span></label>' for k, l in FORM_SERVICES)
     hours = ''.join(f'<li>{a} : {b}</li>' for a, b in HOURS_PHONE)
+    if preset in (None, 'vitres'):
+        third = f'<li>{I["check"]}<span><b style="color:#fff">Crédit d’impôt</b><br>50 % sur le nettoyage de vitres des particuliers, avec l’avance immédiate.</span></li>'
+    else:
+        third = f'<li>{I["check"]}<span><b style="color:#fff">Visite gratuite</b><br>Nous passons voir le chantier avant d’établir le devis.</span></li>'
     note = '<p class="preview-note">Aperçu : l’envoi est simulé. Une fois en ligne, la demande arrive par e-mail.</p>' if PREVIEW else ''
     out = f"""<section class="sec sec-navy" id="devis"><div class="wrap quote">
 <div class="quote-side rv">{eyebrow('Devis gratuit')}<h2>{title.replace('gratuit', '<em>gratuit</em>')}</h2>
@@ -344,7 +349,7 @@ def quote_form(source, preset=None, commune='', title='Votre devis gratuit', nav
  <ul class="checks">
   <li>{I['check']}<span><b style="color:#fff">Sans engagement</b><br>Le devis est gratuit, la visite aussi quand elle est nécessaire.</span></li>
   <li>{I['check']}<span><b style="color:#fff">Photos bienvenues</b><br>Elles aident à préparer la visite et le devis.</span></li>
-  <li>{I['check']}<span><b style="color:#fff">Crédit d’impôt</b><br>50 % sur le nettoyage de vitres des particuliers, avec l’avance immédiate.</span></li>
+  {third}
  </ul>
  <div class="contact-lines"><a href="tel:{PHONE_INTL}">{I['phone']}{PHONE}</a><a href="{WHATSAPP}" target="_blank" rel="noopener">{I['wa']}WhatsApp</a><a href="mailto:{EMAIL}">{I['mail']}{EMAIL}</a><div>{I['clock']}<span style="font-weight:500">Téléphone : lun.–sam. 6 h–23 h, dim. 8 h–20 h</span></div></div>
 </div>
@@ -367,7 +372,7 @@ def quote_form(source, preset=None, commune='', title='Votre devis gratuit', nav
   <div class="row"><div class="fld"><label for="f-ville">Commune</label><input id="f-ville" name="Localité" required value="{E(commune)}" autocomplete="address-level2" placeholder="Ex. Aix-en-Provence"></div>
   <div class="fld"><label for="f-cp">Code postal</label><input id="f-cp" name="Code postal" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" autocomplete="postal-code" placeholder="13090"></div></div>
   <div class="row"><div class="fld"><label for="f-acces">Accès</label><select id="f-acces" name="Accès"><option>Plain-pied</option><option>Étage</option><option>Grande hauteur / difficile</option><option>Je ne sais pas</option></select></div>
-  <div class="fld"><label for="f-freq">Fréquence souhaitée</label><select id="f-freq" name="Fréquence"><option>Une fois</option><option>Mensuelle</option><option>Trimestrielle</option><option>Annuelle</option><option>Je ne sais pas</option></select></div></div>
+  <div class="fld fld-freq"><label for="f-freq">Fréquence souhaitée</label><select id="f-freq" name="Fréquence"><option>Une fois</option><option>Mensuelle</option><option>Trimestrielle</option><option>Annuelle</option><option>Je ne sais pas</option></select></div></div>
   <div class="fld"><label for="f-msg">Votre besoin <i>(nombre de fenêtres, surface, délai…)</i></label><textarea id="f-msg" name="Message" placeholder="Ex. 8 fenêtres et 2 baies vitrées, maison à étage, avant fin janvier."></textarea></div>
   <div class="fld"><label for="f-photos">Photos <i>(facultatif, 5 maximum)</i></label><input id="f-photos" type="file" name="photos[]" accept="image/*" multiple></div>
   <p class="f-err">Indiquez la commune du chantier.</p>
@@ -502,7 +507,7 @@ def build_home():
          body, schema=schema, current='home')
 
 def build_service(s):
-    common = ['Madjid', 'Christine P.', 'Nathalie E.', 'Marie-Annick L.', 'Christian S.', 'Martine D.']
+    common = ['Madjid', 'Christine P.', 'Nathalie E.', 'Marie-Annick L.', 'Angélique A.', 'Martine D.']
     revs = reviews_for(s['review_tags'], 6) if s['review_tags'] else [r for n in common for r in REVIEWS if r['n'] == n]
     rev_title = f'Ce qu’en disent <em>nos clients</em>' if s['review_tags'] else f'Ponctualité et soin, <em>notés {RATING}/5</em>'
     parts = []
@@ -512,10 +517,14 @@ def build_service(s):
         parts.append(f'<section class="sec{" sec-alt" if s.get("signs") else ""}"><div class="wrap">{sec_head("Ce qui est compris", "Le détail <em>de la prestation</em>")}{tiles(s["includes"])}</div></section>')
     if s.get('steps_custom'):
         parts.append(f'<section class="sec sec-alt"><div class="wrap">{sec_head("Méthode", "Les étapes <em>du chantier</em>")}{steps(s["steps_custom"])}</div></section>')
-    if s.get('illus'):
-        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Le résultat attendu", "À quoi ressemble <em>une surface traitée</em>")}{gallery(s["illus"], wide_first=False)}<p class="note">Photos d’illustration.</p></div></section>')
+    note = '<p class="note">Photos d’illustration.</p>' if s.get('stock_photos') else ''
+    if s.get('beforeafter'):
+        a_, b_, alt = s['beforeafter']
+        side = ''.join(f'<figure class="photo-card rv">{img(n, c, "(max-width:1080px) 100vw, 480px")}<figcaption>{E(c)}</figcaption></figure>' for n, c in s['gallery'][:2])
+        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Glissez pour <em>comparer</em>")}<div class="ba-grid">{before_after(a_, b_, alt)}<div class="ba-side">{side}</div></div>{gallery(s["gallery"][2:], wide_first=False) if len(s["gallery"]) > 2 else ""}{note}</div></section>')
     else:
-        parts.append(f'<section class="sec"><div class="wrap">{sec_head("En images", "Des chantiers <em>récents</em>", "Photos prises sur nos interventions.")}{gallery(s["gallery"])}</div></section>')
+        head_ = sec_head("En images", "Le résultat <em>en images</em>") if s.get('stock_photos') else sec_head("En images", "Des chantiers <em>récents</em>", "Photos prises sur nos interventions.")
+        parts.append(f'<section class="sec"><div class="wrap">{head_}{gallery(s["gallery"])}{note}</div></section>')
     if s.get('extra') == 'credit':
         parts.append(f"""<section class="sec-tight"><div class="wrap split">
  <div class="panel light rv"><h3>Crédit d’impôt : <em style="color:var(--azur)">50 %</em> de la facture</h3><p>Le nettoyage de vitres au domicile d’un particulier ouvre droit au crédit d’impôt des services à la personne. Avec l’avance immédiate de l’Urssaf, la réduction est appliquée dès le paiement.</p>
