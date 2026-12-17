@@ -181,13 +181,13 @@ SERVICES = [
   dict(
     key="toiture", url="service/nettoyage-de-toiture/", nav="Toiture", short="Toiture",
     card="Nettoyage, démoussage et traitement des tuiles, hydrofuge en option.",
-    badge="", img="toit-action", alt="Nettoyage d’une toiture en tuiles depuis un échafaudage, moitié déjà nettoyée",
+    badge="", img="toit-olivier", alt="Maison avec toiture en tuiles rouges après nettoyage",
     title="Nettoyage et démoussage de toiture autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de toiture basse pression, démoussage, traitement anti-mousse et hydrofuge en option. Tuiles canal, romanes, mécaniques. Visite et devis gratuits.",
     kicker="Tuiles canal, romanes et mécaniques",
     h1="Nettoyage et démoussage <em>de toiture</em>",
     lead="Mousse côté nord, lichens, traces noires sous les pins : nous nettoyons vos tuiles à basse pression, appliquons un traitement anti-mousse et proposons un hydrofuge pour espacer les entretiens.",
-    hero="toit-action", hero_alt="Nettoyage d’une toiture en tuiles depuis un échafaudage, moitié déjà nettoyée",
+    hero="toit-olivier", hero_alt="Maison avec toiture en tuiles rouges après nettoyage",
     signs=[
       ("Mousse entre les tuiles", "Elle retient l’eau et finit par soulever les tuiles."),
       ("Lichens et taches", "Plaques blanches ou orangées qui s’incrustent dans la terre cuite."),
@@ -200,8 +200,8 @@ SERVICES = [
       ("Traitement anti-mousse", "Il agit sur les spores restantes et ralentit la repousse."),
       ("Hydrofuge en option", "Incolore ou coloré, il limite l’absorption de l’eau."),
     ],
-    beforeafter=("toit-avant1", "toit-apres1", "Toiture en tuiles avec lucarnes"),
-    gallery=[("toit-avant2","Toiture encrassée, avant nettoyage"),("toit-apres2","La même toiture après nettoyage"),("toit-soleil","Tuiles après nettoyage et traitement"),("toit-mousse","Tuiles couvertes de mousse"),("toit-olivier","Toiture nettoyée"),("toit-echafaudage","Chantier avec échafaudage")],
+    pairs=[("toit-avant1","toit-apres1","Toiture en tuiles avec lucarnes"),("toit-henin-avant","toit-henin-apres","Maison en brique, tuiles rouges"),("toit-marcq-avant","toit-marcq-apres","Toiture avec lucarne, mousse et traces noires"),("toit-hydro-avant","toit-hydro-apres","Nettoyage puis hydrofuge coloré")],
+
     review_tags="", form="toiture", stock_photos=True,
     faq=[
       ("Combien de temps dure le nettoyage d’une toiture ?", "Cela dépend de la surface, de la pente et de l’état des tuiles. La durée est indiquée sur le devis, après la visite."),
@@ -213,13 +213,13 @@ SERVICES = [
   dict(
     key="facade", url="service/nettoyage-des-facades-et-bardages/", nav="Façades", short="Façades",
     card="Enduits, pierre et bardages débarrassés des traces noires et des algues.",
-    badge="", img="facade-action", alt="Nettoyage d’une façade en cours",
+    badge="", img="facade-propre", alt="Maison en brique claire après nettoyage de façade",
     title="Nettoyage de façades et bardages autour d'Aix-en-Provence | Novéo",
     desc="Nettoyage de façade basse pression adapté au support : enduit, pierre, bardage métal ou PVC. Traces noires, algues, pollution. Visite et devis gratuits.",
     kicker="Maisons, copropriétés, locaux",
     h1="Nettoyage de façade, <em>l’éclat sans ravalement</em>",
     lead="Coulures, traces noires, voile vert au pied des murs : un nettoyage adapté au support redonne sa couleur à la façade, pour une fraction du prix d’un ravalement.",
-    hero="facade-action", hero_alt="Nettoyage d’une façade en cours",
+    hero="facade-propre", hero_alt="Maison en brique claire après nettoyage de façade",
     includes=[
       ("Enduits et crépis", "Pression et produit choisis selon l’enduit, pour ne pas l’abîmer."),
       ("Pierre et parements", "Pierre naturelle et parements nettoyés en préservant la pierre."),
@@ -228,7 +228,7 @@ SERVICES = [
       ("Traitement anti-mousse", "Il ralentit le retour des algues sur les façades à l’ombre."),
       ("Tous bâtiments", "Maisons individuelles, copropriétés, locaux commerciaux et d’activité."),
     ],
-    gallery=[("facade-coulures","Façade avec coulures, avant nettoyage"),("facade-propre","Façade en brique claire après nettoyage"),("facade-propre2","Bardage et brique après nettoyage"),("facade-pro","Façade d’un local professionnel"),("facade-bardage","Bardage grisé avant nettoyage"),("facade-pierre","Façade en enduit et pierre")],
+    pairs=[("facade-avant","facade-apres","Façade en brique claire et bardage"),("facade-pro-avant","facade-pro","Façade d’un local professionnel")],
     review_tags="", form="facade", stock_photos=True,
     faq=[
       ("Le nettoyage abîme-t-il l’enduit ?", "Non, si la pression et le produit sont adaptés au support. Nous les choisissons après avoir vu l’enduit lors de la visite."),
@@ -240,13 +240,13 @@ SERVICES = [
   dict(
     key="terrasse", url="service/terrasses/", nav="Terrasses & garde-corps", short="Terrasses",
     card="Dallages, carrelage, bois et garde-corps en verre, y compris en bord de mer.",
-    badge="", img="garde-corps-mer", alt="Garde-corps en verre face à la mer sur la Côte Bleue",
+    badge="", img="terrasse-bois-huilee", alt="Terrasse en bois après nettoyage",
     title="Nettoyage de terrasses et garde-corps en verre | Novéo Clean Services",
     desc="Terrasses, balcons, allées et garde-corps en verre nettoyés : pierre, carrelage, béton, granito, bois. Dépôts de sel en bord de mer. Devis gratuit.",
     kicker="Terrasses, balcons, allées, garde-corps",
     h1="Nettoyage de terrasses <em>et garde-corps en verre</em>",
     lead="Dallage noirci, joints verts, garde-corps couverts de sel : nous nettoyons le revêtement selon sa nature et rendons leur transparence aux garde-corps, de la piscine au balcon vue mer.",
-    hero="garde-corps-mer", hero_alt="Terrasse et garde-corps en verre face à la mer",
+    hero="terrasse-bois-huilee", hero_alt="Terrasse en bois après nettoyage",
     includes=[
       ("Tous revêtements", "Pierre naturelle, carrelage, béton, granito, bois et composite."),
       ("Mousses et algues", "Traitement des joints et des zones à l’ombre."),
@@ -255,7 +255,8 @@ SERVICES = [
       ("Balcons et allées", "Mêmes soins pour les balcons, escaliers extérieurs et allées."),
       ("Mobilier de jardin", "Tables et chaises lavées au même passage, sur demande."),
     ],
-    gallery=[("garde-corps-mer","Garde-corps vue mer, Côte Bleue"),("garde-corps-aix","Garde-corps de piscine, Aix-en-Provence"),("terrasse-granito","Terrasse en granito : zone nettoyée et zone d’origine"),("terrasse-machine","Nettoyage d’une dalle à la machine"),("garde-corps-piscine","Garde-corps de piscine"),("terrasse-escalier","Terrasse bois et garde-corps à câbles")],
+    pairs=[("terrasse-paves-avant","terrasse-paves-apres","Terrasse en pavés"),("terrasse-bois-machine","terrasse-bois-huilee","Terrasse en bois"),("terrasse-croix-avant","terrasse-croix-apres","Dallage en ardoise"),("allee-avant","allee-apres","Allée en pavés")],
+    stock_photos=True,
     review_tags="terrasse", form="terrasse",
     faq=[
       ("Quels revêtements nettoyez-vous ?", "Pierre naturelle, carrelage, béton, granito, bois exotique et composite. Le matériel et la pression changent selon le revêtement."),

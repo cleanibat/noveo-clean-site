@@ -342,5 +342,65 @@
 "facade-bardage": [
 4284,
 5712
+],
+"toit-henin-avant": [
+960,
+1280
+],
+"toit-henin-apres": [
+960,
+1280
+],
+"toit-marcq-avant": [
+960,
+1280
+],
+"toit-marcq-apres": [
+960,
+1280
+],
+"toit-hydro-avant": [
+1920,
+861
+],
+"toit-hydro-apres": [
+1512,
+844
+],
+"terrasse-croix-avant": [
+960,
+1280
+],
+"terrasse-croix-apres": [
+960,
+1280
+],
+"facade-pro-avant": [
+3024,
+4032
+],
+"terrasse-bois-machine": [
+3024,
+4032
+],
+"terrasse-bois-huilee": [
+3024,
+4032
+],
+"terrasse-paves-avant": [
+3024,
+4032
+],
+"terrasse-paves-apres": [
+3024,
+4032
+],
+"terrasse-ardoise": [
+3024,
+4032
+],
+"terrasse-ardoise2": [
+3024,
+4032
 ]
 }

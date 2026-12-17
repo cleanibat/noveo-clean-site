@@ -518,7 +518,15 @@ def build_service(s):
     if s.get('steps_custom'):
         parts.append(f'<section class="sec sec-alt"><div class="wrap">{sec_head("Méthode", "Les étapes <em>du chantier</em>")}{steps(s["steps_custom"])}</div></section>')
     note = '<p class="note">Photos d’illustration.</p>' if s.get('stock_photos') else ''
-    if s.get('beforeafter'):
+    if s.get('pairs'):
+        cards = ''
+        for av, ap, cap in s['pairs']:
+            cards += (f'<figure class="pair rv"><div class="pair-imgs">'
+                      f'<div>{img(av, cap + " : avant", "(max-width:760px) 50vw, 300px")}<span class="lbl">Avant</span></div>'
+                      f'<div>{img(ap, cap + " : après", "(max-width:760px) 50vw, 300px")}<span class="lbl ok">Après</span></div>'
+                      f'</div><figcaption>{E(cap)}</figcaption></figure>')
+        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Le résultat, <em>avant et après</em>", "Chaque paire montre la même surface, avant et après le chantier.")}<div class="pairs">{cards}</div>{note}</div></section>')
+    elif s.get('beforeafter'):
         a_, b_, alt = s['beforeafter']
         side = ''.join(f'<figure class="photo-card rv">{img(n, c, "(max-width:1080px) 100vw, 480px")}<figcaption>{E(c)}</figcaption></figure>' for n, c in s['gallery'][:2])
         parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Glissez pour <em>comparer</em>")}<div class="ba-grid">{before_after(a_, b_, alt)}<div class="ba-side">{side}</div></div>{gallery(s["gallery"][2:], wide_first=False) if len(s["gallery"]) > 2 else ""}{note}</div></section>')

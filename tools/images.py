@@ -102,6 +102,21 @@ MAP = {
   'facade-coulures':    ('cb2/f-coulures.jpg', None),
   'facade-pro':         ('cb2/f-pro.jpg', None),
   'facade-bardage':     ('cb2/f-bardage.jpg', None),
+  'toit-henin-avant':   ('cb2/t-henin-avant.webp', None),
+  'toit-henin-apres':   ('cb2/t-henin-apres.webp', None),
+  'toit-marcq-avant':   ('cb2/t-marcq-avant.webp', None),
+  'toit-marcq-apres':   ('cb2/t-marcq-apres.webp', None),
+  'toit-hydro-avant':   ('cb2/t-hydro-avant.webp', None),
+  'toit-hydro-apres':   ('cb2/t-hydro-apres.webp', None),
+  'terrasse-croix-avant': ('cb2/tr-croix-avant.webp', None),
+  'terrasse-croix-apres': ('cb2/tr-croix-apres.webp', None),
+  'facade-pro-avant':   ('cb2/f-unilabs-avant.jpg', None),
+  'terrasse-bois-machine': ('cb2/tr-bois-machine.jpg', None),
+  'terrasse-bois-huilee':  ('cb2/tr-bois-huilee.jpg', None),
+  'terrasse-paves-avant':  ('cb2/tr-paves-avant.jpg', None),
+  'terrasse-paves-apres':  ('cb2/tr-paves-apres.jpg', None),
+  'terrasse-ardoise':      ('cb2/tr-ardoise.jpg', None),
+  'terrasse-ardoise2':     ('cb2/tr-ardoise2.jpg', None),
 }
 import glob
 def find(rel):
