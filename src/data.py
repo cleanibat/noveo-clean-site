@@ -200,7 +200,7 @@ SERVICES = [
       ("Traitement anti-mousse", "Il agit sur les spores restantes et ralentit la repousse."),
       ("Hydrofuge en option", "Incolore ou coloré, il limite l’absorption de l’eau."),
     ],
-    pairs=[("toit-avant1","toit-apres1","Toiture en tuiles avec lucarnes"),("toit-henin-avant","toit-henin-apres","Maison en brique, tuiles rouges"),("toit-marcq-avant","toit-marcq-apres","Toiture avec lucarne, mousse et traces noires"),("toit-hydro-avant","toit-hydro-apres","Nettoyage puis hydrofuge coloré")],
+    pairs=[("toit-garage-avant","toit-garage-apres","Maison avec garage, tuiles mécaniques"),("toit-haie-avant","toit-haie-apres","Toiture basse en tuiles anciennes"),("toit-marcq-avant","toit-marcq-apres","Toiture avec lucarne, mousse et traces noires")],
 
     review_tags="", form="toiture", stock_photos=True,
     faq=[
@@ -255,7 +255,7 @@ SERVICES = [
       ("Balcons et allées", "Mêmes soins pour les balcons, escaliers extérieurs et allées."),
       ("Mobilier de jardin", "Tables et chaises lavées au même passage, sur demande."),
     ],
-    pairs=[("terrasse-paves-avant","terrasse-paves-apres","Terrasse en pavés"),("terrasse-bois-machine","terrasse-bois-huilee","Terrasse en bois"),("terrasse-croix-avant","terrasse-croix-apres","Dallage en ardoise"),("allee-avant","allee-apres","Allée en pavés")],
+    pairs=[("terrasse-lille-avant","terrasse-lille-apres","Terrasse en pavés"),("terrasse-bois-avant","terrasse-bois-apres","Terrasse en bois"),("terrasse-croix-avant","terrasse-croix-apres","Dallage en ardoise")],
     stock_photos=True,
     review_tags="terrasse", form="terrasse",
     faq=[

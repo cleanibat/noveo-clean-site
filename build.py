@@ -525,7 +525,7 @@ def build_service(s):
                       f'<div>{img(av, cap + " : avant", "(max-width:760px) 50vw, 300px")}<span class="lbl">Avant</span></div>'
                       f'<div>{img(ap, cap + " : après", "(max-width:760px) 50vw, 300px")}<span class="lbl ok">Après</span></div>'
                       f'</div><figcaption>{E(cap)}</figcaption></figure>')
-        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Le résultat, <em>avant et après</em>", "Chaque paire montre la même surface, avant et après le chantier.")}<div class="pairs">{cards}</div>{note}</div></section>')
+        parts.append(f'<section class="sec"><div class="wrap">{sec_head("Avant / après", "Le résultat, <em>avant et après</em>", "Chaque paire montre la même surface, avant et après le chantier.")}<div class="pairs{" three" if len(s["pairs"]) == 3 else ""}">{cards}</div>{note}</div></section>')
     elif s.get('beforeafter'):
         a_, b_, alt = s['beforeafter']
         side = ''.join(f'<figure class="photo-card rv">{img(n, c, "(max-width:1080px) 100vw, 480px")}<figcaption>{E(c)}</figcaption></figure>' for n, c in s['gallery'][:2])
